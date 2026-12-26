@@ -138,7 +138,7 @@ static void test_cantilever(void)
         for (int i = 0; i <= n; i++) {
             diff = worse(diff, fabs(m[i] - w[n - i]) / c->peak);
         }
-        CHECK_LE(diff, 1e-12);
+        CHECK_LE(diff, 1e-8);
     }
 }
 

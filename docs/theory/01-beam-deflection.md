@@ -24,7 +24,7 @@ Clamping the other end instead ($x = L$ clamped, $x = 0$ free) gives the mirror 
 
 **Code.** `beam_deflection` in `src/beam.c` writes the five-point stencil $(w_{i-2} - 4w_{i-1} + 6w_i - 4w_{i+1} + w_{i+2}) / h^4 = q / EI$ at every node that is not held at $w = 0$, removes the points outside the beam with the boundary conditions ($w_{-1} = w_1$ at a clamp; $w_{-1} = 2w_0 - w_1$ where $w'' = 0$; the central third difference of $w$ equal to $\mp P / EI$ at a free end) and solves the linear system by Gaussian elimination with partial pivoting.
 
-**Check.** `test_cantilever`: with 100 intervals, the tip deflection under the tip load and under the uniform load is within 0.1 % of $PL^3 / (3EI)$ and $qL^4 / (8EI)$, and on all 101 nodes the computed curve differs from the closed form by at most 0.1 % of the tip deflection. The free–clamped beam gives the reversed curve of the clamped–free beam to $10^{-12}$ of the tip deflection.
+**Check.** `test_cantilever`: with 100 intervals, the tip deflection under the tip load and under the uniform load is within 0.1 % of $PL^3 / (3EI)$ and $qL^4 / (8EI)$, and on all 101 nodes the computed curve differs from the closed form by at most 0.1 % of the tip deflection. The free–clamped beam gives the reversed curve of the clamped–free beam to $1 \times 10^{-8}$ of the tip deflection: the two systems are mirror images and differ only in the order of the rounding errors, which the condition number of about $n^4$ amplifies to some $n^4 \varepsilon \approx 2 \times 10^{-8}$ at most.
 
 ## S02 — Beams supported at both ends: 5qL⁴/(384EI), PL³/(48EI) and qL⁴/(384EI)
 
