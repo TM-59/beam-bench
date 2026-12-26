@@ -2,15 +2,46 @@
 
 Mechanics of materials and structures in C11: beam deflection, buckling, trusses, fatigue and vibration, each checked against theory.
 
-Plain C11 with only `libm`. Every law, formula or theorem the code relies on is stated in the theory handbook (`docs/theory`) with a figure, the function that implements it and the test that checks it numerically.
+Plain C11 with only `libm`. Every law, formula or theorem the code relies on is stated in the theory handbook ([docs/theory](docs/theory/README.md)) with a figure, the function that implements it and the test that checks it numerically.
 
-## Status
+## Models
 
-Work in progress. The first model and the theory handbook skeleton come in M1.
+### Euler–Bernoulli beam deflection
+
+The deflection $w(x)$ of a slender beam satisfies $EI\,w'''' = q$ with two conditions at each end: a clamp holds $w = w' = 0$, a pin $w = w'' = 0$, a free end $w'' = 0$ and a shear force equal to the end load. `beam_deflection` solves it by the five-point finite-difference stencil on a uniform grid, with ghost nodes for the end conditions, a uniform load and one point load, and refuses supports that let the beam move as a rigid body ([src/beam.c](src/beam.c), theory in [docs/theory/01-beam-deflection.md](docs/theory/01-beam-deflection.md)).
+
+![Cantilever deflection, finite differences against the closed forms](docs/theory/figures/cantilever.svg)
+
+![Largest error against the number of intervals](docs/theory/figures/convergence.svg)
+
+What `make test` compares with theory (measured on the current code; $L = 2$ m, $EI = 2 \times 10^5$ N m², $P = 1$ kN, $q = 500$ N/m, 100 intervals):
+
+| Check | Measured | Theory | Tolerance |
+|---|---|---|---|
+| Cantilever, tip load: tip deflection | 13.334000 mm (relative $5.0 \times 10^{-5}$) | $PL^3 / (3EI) = 13.333333$ mm | 0.1 % |
+| Cantilever, uniform load: tip deflection | 5.000500 mm (relative $1.0 \times 10^{-4}$) | $qL^4 / (8EI) = 5$ mm | 0.1 % |
+| Pinned at both ends, uniform load: midspan | 0.520875 mm (relative $8.0 \times 10^{-5}$) | $5qL^4 / (384EI) = 0.520833$ mm | 0.1 % |
+| Pinned at both ends, midspan load: midspan | 0.833500 mm (relative $2.0 \times 10^{-4}$) | $PL^3 / (48EI) = 0.833333$ mm | 0.1 % |
+| Clamped at both ends, uniform load: midspan | 0.104250 mm (relative $8.0 \times 10^{-4}$) | $qL^4 / (384EI) = 0.104167$ mm | 0.1 % |
+| Whole curves on all 101 nodes, five beams | largest error at most 0.08 % of the peak | the closed forms | 0.1 % |
+| Observed order of the largest error, 80 to 160 intervals | 2.000 for all five beams | 2 | $[1.9, 2.1]$ |
+| Supports | 4 of 4 held beams solved; pinned–free, free–pinned, free–free and 4 bad inputs refused | unique exactly when no rigid-body motion is possible | exact |
+
+## Running
+
+```sh
+make               # build the tests and the figure generator
+make test          # the models against theory (under a second)
+make check         # build, tests and the theory handbook check
+make theory-figs   # regenerate docs/theory/figures and values.md
+make theory-check  # docs/theory against the code
+```
+
+Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard library only).
 
 ## Planned models
 
-Mechanics of materials and structures: Euler–Bernoulli beam deflection, Euler buckling load of columns, Truss analysis by the finite element method, Stress concentration around a hole, Fatigue life with S–N curves and Miner's rule, Natural frequencies of a beam, Torsion of circular shafts, Mohr's circle and principal stresses, Thin-walled pressure vessels.
+Mechanics of materials and structures: Euler buckling load of columns, Truss analysis by the finite element method, Stress concentration around a hole, Fatigue life with S–N curves and Miner's rule, Natural frequencies of a beam, Torsion of circular shafts, Mohr's circle and principal stresses, Thin-walled pressure vessels.
 
 ## License
 
