@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" font-family="sans-serif" font-size="12">
+<rect width="720" height="420" fill="#ffffff"/>
+<text x="70" y="26" font-size="16" font-weight="bold" fill="#222">Largest error against the number of intervals</text>
+<line x1="70.0" y1="44" x2="70.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="364.0" x2="700" y2="364.0" stroke="#e3e3e3"/>
+<text x="70.0" y="382" text-anchor="middle" fill="#444">0.9</text>
+<text x="62" y="368.0" text-anchor="end" fill="#444">-5.61</text>
+<line x1="196.0" y1="44" x2="196.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="300.0" x2="700" y2="300.0" stroke="#e3e3e3"/>
+<text x="196.0" y="382" text-anchor="middle" fill="#444">1.24</text>
+<text x="62" y="304.0" text-anchor="end" fill="#444">-4.39</text>
+<line x1="322.0" y1="44" x2="322.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="236.0" x2="700" y2="236.0" stroke="#e3e3e3"/>
+<text x="322.0" y="382" text-anchor="middle" fill="#444">1.58</text>
+<text x="62" y="240.0" text-anchor="end" fill="#444">-3.17</text>
+<line x1="448.0" y1="44" x2="448.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="172.0" x2="700" y2="172.0" stroke="#e3e3e3"/>
+<text x="448.0" y="382" text-anchor="middle" fill="#444">1.92</text>
+<text x="62" y="176.0" text-anchor="end" fill="#444">-1.94</text>
+<line x1="574.0" y1="44" x2="574.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="108.0" x2="700" y2="108.0" stroke="#e3e3e3"/>
+<text x="574.0" y="382" text-anchor="middle" fill="#444">2.26</text>
+<text x="62" y="112.0" text-anchor="end" fill="#444">-0.72</text>
+<line x1="700.0" y1="44" x2="700.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="44.0" x2="700" y2="44.0" stroke="#e3e3e3"/>
+<text x="700.0" y="382" text-anchor="middle" fill="#444">2.61</text>
+<text x="62" y="48.0" text-anchor="end" fill="#444">0.503</text>
+<rect x="70" y="44" width="630" height="320" fill="none" stroke="#888"/>
+<text x="385" y="408" text-anchor="middle" fill="#222">log10 n</text>
+<text transform="translate(16 204) rotate(-90)" text-anchor="middle" fill="#222">log10 e_n</text>
+<defs><clipPath id="plot"><rect x="70" y="44" width="630" height="320"/></clipPath></defs>
+<g clip-path="url(#plot)">
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="106.9,190.7 218.2,222.3 329.4,253.8 440.6,285.3 551.8,316.8 663.1,348.3 "/>
+<circle cx="106.9" cy="190.7" r="3.5" fill="#1f77b4"/>
+<circle cx="218.2" cy="222.3" r="3.5" fill="#1f77b4"/>
+<circle cx="329.4" cy="253.8" r="3.5" fill="#1f77b4"/>
+<circle cx="440.6" cy="285.3" r="3.5" fill="#1f77b4"/>
+<circle cx="551.8" cy="316.8" r="3.5" fill="#1f77b4"/>
+<circle cx="663.1" cy="348.3" r="3.5" fill="#1f77b4"/>
+<polyline fill="none" stroke="#ff7f0e" stroke-width="2" points="106.9,175.0 218.2,206.5 329.4,238.0 440.6,269.5 551.8,301.0 663.1,332.5 "/>
+<circle cx="106.9" cy="175.0" r="3.5" fill="#ff7f0e"/>
+<circle cx="218.2" cy="206.5" r="3.5" fill="#ff7f0e"/>
+<circle cx="329.4" cy="238.0" r="3.5" fill="#ff7f0e"/>
+<circle cx="440.6" cy="269.5" r="3.5" fill="#ff7f0e"/>
+<circle cx="551.8" cy="301.0" r="3.5" fill="#ff7f0e"/>
+<circle cx="663.1" cy="332.5" r="3.5" fill="#ff7f0e"/>
+<polyline fill="none" stroke="#2ca02c" stroke-width="2" points="106.9,180.1 218.2,211.6 329.4,243.1 440.6,274.6 551.8,306.1 663.1,337.6 "/>
+<circle cx="106.9" cy="180.1" r="3.5" fill="#2ca02c"/>
+<circle cx="218.2" cy="211.6" r="3.5" fill="#2ca02c"/>
+<circle cx="329.4" cy="243.1" r="3.5" fill="#2ca02c"/>
+<circle cx="440.6" cy="274.6" r="3.5" fill="#2ca02c"/>
+<circle cx="551.8" cy="306.1" r="3.5" fill="#2ca02c"/>
+<circle cx="663.1" cy="337.6" r="3.5" fill="#2ca02c"/>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="106.9,159.2 218.2,190.7 329.4,222.3 440.6,253.8 551.8,285.3 663.1,316.8 "/>
+<circle cx="106.9" cy="159.2" r="3.5" fill="#d62728"/>
+<circle cx="218.2" cy="190.7" r="3.5" fill="#d62728"/>
+<circle cx="329.4" cy="222.3" r="3.5" fill="#d62728"/>
+<circle cx="440.6" cy="253.8" r="3.5" fill="#d62728"/>
+<circle cx="551.8" cy="285.3" r="3.5" fill="#d62728"/>
+<circle cx="663.1" cy="316.8" r="3.5" fill="#d62728"/>
+<polyline fill="none" stroke="#9467bd" stroke-width="2" points="106.9,127.7 218.2,159.2 329.4,190.7 440.6,222.3 551.8,253.8 663.1,285.3 "/>
+<circle cx="106.9" cy="127.7" r="3.5" fill="#9467bd"/>
+<circle cx="218.2" cy="159.2" r="3.5" fill="#9467bd"/>
+<circle cx="329.4" cy="190.7" r="3.5" fill="#9467bd"/>
+<circle cx="440.6" cy="222.3" r="3.5" fill="#9467bd"/>
+<circle cx="551.8" cy="253.8" r="3.5" fill="#9467bd"/>
+<circle cx="663.1" cy="285.3" r="3.5" fill="#9467bd"/>
+<polyline fill="none" stroke="#888888" stroke-width="2" points="106.9,101.6 663.1,259.1 "/>
+</g>
+<rect x="470" y="48" width="224" height="116" fill="#ffffff" fill-opacity="0.9" stroke="#ccc"/>
+<line x1="476" y1="60" x2="492" y2="60" stroke="#1f77b4" stroke-width="2"/><text x="498" y="64" fill="#222">cantilever, tip load</text>
+<line x1="476" y1="78" x2="492" y2="78" stroke="#ff7f0e" stroke-width="2"/><text x="498" y="82" fill="#222">cantilever, uniform</text>
+<line x1="476" y1="96" x2="492" y2="96" stroke="#2ca02c" stroke-width="2"/><text x="498" y="100" fill="#222">pinned, uniform</text>
+<line x1="476" y1="114" x2="492" y2="114" stroke="#d62728" stroke-width="2"/><text x="498" y="118" fill="#222">pinned, midspan load</text>
+<line x1="476" y1="132" x2="492" y2="132" stroke="#9467bd" stroke-width="2"/><text x="498" y="136" fill="#222">clamped, uniform</text>
+<line x1="476" y1="150" x2="492" y2="150" stroke="#888888" stroke-width="2"/><text x="498" y="154" fill="#222">slope -2</text>
+</svg>
