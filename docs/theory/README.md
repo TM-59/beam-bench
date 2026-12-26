@@ -37,6 +37,7 @@ The test beam has $L = 2$ m and $EI = 2 \times 10^5$ N m² (a steel section with
 | `test_supported_beams` | $n = 100$: the midspan deflection of the pinned–pinned beam under $q$ and under $P$ at midspan and of the clamped–clamped beam under $q$ against $5qL^4 / (384EI)$, $PL^3 / (48EI)$ and $qL^4 / (384EI)$; the curve error of each on all 101 nodes | 0.1 %; 0.1 % |
 | `test_second_order_convergence` | the five beams of S01 and S02 at $n = 20, 40, 80, 160$: $e_n$ falls with every doubling; the observed order $\log_2 (e_{80} / e_{160})$; all five beams compared | strictly; $[1.9, 2.1]$; exact |
 | `test_rejects_mechanisms` | the clamped–free, pinned–pinned, clamped–pinned and clamped–clamped beams return 0; the pinned–free, free–pinned and free–free beams, $n = 3$, $L = 0$, $EI = 0$ and a point load at $x = 1.5 L$ return $-1$ | exact |
+| `test_worse_keeps_nan` | the helper `worse` that folds the largest error: `worse(NaN, 1)` and `worse(1, NaN)` are NaN, so an error seeded with NaN for a refused call stays NaN; `worse(1, 2)` and `worse(2, 1)` are 2 | exact |
 
 ## Public functions that state no law
 
