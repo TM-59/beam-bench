@@ -19,6 +19,16 @@ static double worse(double m, double d)
     return d <= m ? m : d;
 }
 
+/* worse keeps a NaN held in either argument, so an error seeded with NaN for a refused call stays
+ * NaN after finite values are folded in. */
+static void test_worse_keeps_nan(void)
+{
+    CHECK(isnan(worse(NAN, 1.0)));
+    CHECK(isnan(worse(1.0, NAN)));
+    CHECK(worse(1.0, 2.0) == 2.0);
+    CHECK(worse(2.0, 1.0) == 2.0);
+}
+
 static double cantilever_tip_load(double x)
 {
     return P * x * x * (3 * L - x) / (6 * EI);
@@ -235,5 +245,6 @@ int main(void)
     RUN(test_supported_beams);
     RUN(test_second_order_convergence);
     RUN(test_rejects_mechanisms);
+    RUN(test_worse_keeps_nan);
     CHECK_DONE();
 }
