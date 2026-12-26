@@ -24,7 +24,7 @@ Clamping the other end instead ($x = L$ clamped, $x = 0$ free) gives the mirror 
 
 **Code.** `beam_deflection` in `src/beam.c` writes the five-point stencil $(w_{i-2} - 4w_{i-1} + 6w_i - 4w_{i+1} + w_{i+2}) / h^4 = q / EI$ at every node that is not held at $w = 0$, removes the points outside the beam with the boundary conditions ($w_{-1} = w_1$ at a clamp; $w_{-1} = 2w_0 - w_1$ where $w'' = 0$; the central third difference of $w$ equal to $\mp P / EI$ at a free end) and solves the linear system by Gaussian elimination with partial pivoting.
 
-**Check.** `test_cantilever`: with 100 intervals, the tip deflection under the tip load and under the uniform load is within 0.1 % of $PL^3 / (3EI)$ and $qL^4 / (8EI)$, and on all 101 nodes the computed curve differs from the closed form by at most 0.1 % of the tip deflection. The free–clamped beam gives the reversed curve of the clamped–free beam to $1 \times 10^{-8}$ of the tip deflection: the two systems are mirror images and differ only in the order of the rounding errors, which the condition number of about $n^4$ amplifies to some $n^4 \varepsilon \approx 2 \times 10^{-8}$ at most.
+**Check.** `test_cantilever`: with 100 intervals, the tip deflection under the tip load and under the uniform load is within 0.1 % of $PL^3 / (3EI)$ and $qL^4 / (8EI)$, and on all 101 nodes the computed curve differs from the closed form by at most 0.1 % of the tip deflection. The free–clamped beam gives the reversed curve of the clamped–free beam to $1 \times 10^{-8}$ of the tip deflection: the two systems are mirror images and differ only in the order of the rounding errors, which the condition number of about $n^4$ amplifies to some $n^4 \varepsilon \approx 2 \times 10^{-8}$ at most. Measured: 13.334000 mm against 13.333333 mm and 5.000500 mm against 5.000000 mm at the tip (relative $5.0 \times 10^{-5}$ and $1.0 \times 10^{-4}$), mirror image within $3.4 \times 10^{-10}$.
 
 ## S02 — Beams supported at both ends: 5qL⁴/(384EI), PL³/(48EI) and qL⁴/(384EI)
 
@@ -48,7 +48,7 @@ five times less than the pinned beam: clamping the ends is a boundary condition,
 
 **Code.** `beam_deflection` in `src/beam.c`, as in S01, with the row $w_i = 0$ at a held end; a point load at an interior node $k$ enters as the load density $P / h$ at that node.
 
-**Check.** `test_supported_beams`: with 100 intervals, the midspan deflections of the three beams are within 0.1 % of $5qL^4 / (384EI)$, $PL^3 / (48EI)$ and $qL^4 / (384EI)$, and on all 101 nodes of each beam the computed curve differs from the closed form by at most 0.1 % of the midspan deflection.
+**Check.** `test_supported_beams`: with 100 intervals, the midspan deflections of the three beams are within 0.1 % of $5qL^4 / (384EI)$, $PL^3 / (48EI)$ and $qL^4 / (384EI)$, and on all 101 nodes of each beam the computed curve differs from the closed form by at most 0.1 % of the midspan deflection. Measured at midspan: 0.520875, 0.833500 and 0.104250 mm against 0.520833, 0.833333 and 0.104167 mm (relative $8.0 \times 10^{-5}$, $2.0 \times 10^{-4}$ and $8.0 \times 10^{-4}$).
 
 ## S03 — The discrete beam: a unique solution exactly when the supports hold, and second-order accuracy
 
@@ -56,7 +56,7 @@ five times less than the pinned beam: clamping the ends is a boundary condition,
 
 ![Largest error against the number of intervals](figures/convergence.svg)
 
-*Figure: $\log_{10} e_n$ against $\log_{10} n$ for the five beams of S01 and S02, $n = 10, 20, \dots, 320$, with a line of slope $-2$ for reference.*
+*Figure: $\log_{10} e_n$ against $\log_{10} n$ for the five beams of S01 and S02, $n = 10, 20, \dots, 320$, with a line of slope $-2$ for reference. The measured errors are $e_n = c\,(h / L)^2$ to four digits, with $c = 0.5, 1, 0.8, 2$ and $8$; at $n = 320$ rounding starts to show (order 2.001 between 160 and 320).*
 
 **Assumptions and where they break.** The order 2 is the order of the central differences in the stencil and in the boundary conditions; it holds for smooth loads and for a point load placed on a node. A point load between two nodes would be moved to the nearest one and the error would fall only as $h$. For large $n$ the condition number of the system grows as $n^4$, so rounding eventually stops the error from falling; the checks stay at $n \le 160$, where the discretisation error is far above the rounding.
 
@@ -64,4 +64,4 @@ five times less than the pinned beam: clamping the ends is a boundary condition,
 
 **Code.** `beam_deflection` in `src/beam.c` returns $-1$ for a beam whose supports allow a rigid-body motion, for fewer than 4 intervals, for $L \le 0$ or $EI \le 0$, and for a point load outside $[0, L]$; it also returns $-1$ if a pivot vanishes.
 
-**Check.** `test_second_order_convergence`: for each of the five beams of S01 and S02, $e_n$ falls with every doubling from $n = 20$ to $n = 160$ and the observed order between $n = 80$ and $n = 160$ lies in $[1.9, 2.1]$. `test_rejects_mechanisms`: the four held combinations (clamped–free, pinned–pinned, clamped–pinned, clamped–clamped) are solved, and the three mechanisms and the four kinds of bad input are refused.
+**Check.** `test_second_order_convergence`: for each of the five beams of S01 and S02, $e_n$ falls with every doubling from $n = 20$ to $n = 160$ and the observed order between $n = 80$ and $n = 160$ lies in $[1.9, 2.1]$. `test_rejects_mechanisms`: the four held combinations (clamped–free, pinned–pinned, clamped–pinned, clamped–clamped) are solved, and the three mechanisms and the four kinds of bad input are refused. Measured: order 2.000 for all five beams; 4 of 4 held beams solved and 7 of 7 refusals.
