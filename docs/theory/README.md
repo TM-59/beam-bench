@@ -12,6 +12,7 @@ Why the models are correct, from the repository alone: every law and formula the
 1. [Euler–Bernoulli beam deflection](01-beam-deflection.md) — the cantilever, beams supported at both ends, the discrete problem and its order of accuracy
 2. [Euler buckling of columns](02-column-buckling.md) — the buckling load for four pairs of ends, the finite-element load as an upper bound
 3. [Pin-jointed trusses](03-truss.md) — the direct stiffness method against the method of joints and the method of sections, the three-bar truss, mechanisms
+4. [Stress concentration around a hole](04-stress-concentration.md) — Kirsch's stresses with the peak of three times the remote tension, the peak in a round plate of finite radius
 
 ## How the pieces depend on each other
 
@@ -22,6 +23,7 @@ flowchart TD
     S04["S04 buckling load pi^2 EI / (KL)^2"] --> S05["S05 finite-element load: upper bound, error falls as h^4"]
     S01 --> S04
     S06["S06 determinate truss: forces from equilibrium alone"] --> S07["S07 redundant truss: forces follow the stiffness; mechanisms"]
+    S08["S08 Kirsch: hoop stress sigma (1 - 2 cos 2 theta), peak 3 sigma"] --> S09["S09 finite plate: higher peak, falls to 3 sigma as (a/R)^2"]
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -35,6 +37,8 @@ flowchart TD
 | S05 | The buckling load is the minimum of $\int EI\,w''^2 / \int w'^2$, so the finite-element load is an upper bound, and its relative error falls as $h^4$ | [2](02-column-buckling.md) | `figures/buckling-convergence.svg` | `src/buckling.c#column_buckling` | `tests/test_buckling.c#test_buckling_convergence` |
 | S06 | In a rigid truss with $m + r = 2j$ the direct stiffness method gives the member forces of the method of joints, whatever the rigidities; in a Warren truss the chords carry $\pm M / h$ and the diagonals $\pm V / \sin\theta$ | [3](03-truss.md) | `figures/truss-shape.svg`, `figures/truss-forces.svg` | `src/truss.c#truss_solve` | `tests/test_truss.c#test_method_of_joints`, `tests/test_truss.c#test_method_of_sections` |
 | S07 | The three-bar truss carries $P / (1 + 2\cos^3\theta)$ in the vertical member and $\cos^2\theta$ times that in the inclined ones; a mechanism has a singular stiffness matrix | [3](03-truss.md) | `figures/truss-three-bar.svg` | `src/truss.c#truss_solve` | `tests/test_truss.c#test_three_bar_truss`, `tests/test_truss.c#test_truss_refusals` |
+| S08 | Around a hole in an infinite plate under the tension $\sigma$ the hoop stress at the edge is $\sigma(1 - 2\cos 2\theta)$, with the peak $3\sigma$ across the tension and $-\sigma$ along it, whatever the radius and the elastic constants | [4](04-stress-concentration.md) | `figures/hole-edge.svg`, `figures/hole-section.svg` | `src/hole.c#kirsch_stress`, `src/hole.c#hole_plate_stress` | `tests/test_hole.c#test_kirsch_peak`, `tests/test_hole.c#test_kirsch_closed_form` |
+| S09 | In a round plate of radius $R$ the peak is higher than $3\sigma$ and tends to it as $(a / R)^2$ | [4](04-stress-concentration.md) | `figures/hole-outer.svg` | `src/hole.c#hole_plate_stress` | `tests/test_hole.c#test_hole_outer_radius`, `tests/test_hole.c#test_hole_convergence`, `tests/test_hole.c#test_hole_refusals` |
 
 ## Checks and tolerances
 
@@ -54,6 +58,11 @@ The test beam has $L = 2$ m and $EI = 2 \times 10^5$ N m² (a steel section with
 | `test_method_of_sections` | Warren trusses of 2 to 10 panels: member forces against $\pm M / h$ and $\pm V / \sin\theta$, the reactions, the work of the loads against $\sum F^2 \ell / EA$; 9 trusses compared | $1 \times 10^{-10}$ each; exact |
 | `test_three_bar_truss` | $\theta = 15°, \dots, 75°$: the member forces and the deflection against the closed form; 5 angles compared | $1 \times 10^{-10}$; exact |
 | `test_truss_refusals` | a square with a diagonal is solved; the square without one, $EA = 0$, a member from a joint to itself, a missing joint and coincident joints return $-1$ | exact |
+| `test_kirsch_peak` | outer radius $40a$, $24 \times 12$ elements, $\nu = 0, 0.3, 0.45$: the peak against $3\sigma$; the stress at $\theta = 0$ against $-\sigma$; the three stresses at every node up to $5a$ against Kirsch | 2 %; $0.06\sigma$; $0.06\sigma$ |
+| `test_kirsch_closed_form` | `kirsch_stress` against the formulas written out in the test, 441 points | $1 \times 10^{-14}\sigma$ |
+| `test_hole_outer_radius` | $R / a = 3, 5, 10, 20, 40$: the peak against the exact solution of the round plate; it falls as the plate grows; 5 radii compared | 2 %; strictly; exact |
+| `test_hole_convergence` | $R = 10a$, meshes $2 \times 1$ to $64 \times 32$: the error of the peak falls from $8 \times 4$ on; the error with $16 \times 8$; the observed order of the last doubling | strictly; 1 %; at least 1.8 |
+| `test_hole_refusals` | a valid plate is solved; $R = a$, $\nu = 0.5$, $\nu < 0$ and an empty mesh return $-1$ | exact |
 | `test_worse_keeps_nan` | the helper `worse` that folds the largest error: `worse(NaN, 1)` and `worse(1, NaN)` are NaN, so an error seeded with NaN for a refused call stays NaN; `worse(1, 2)` and `worse(2, 1)` are 2 | exact |
 
 ## Public functions that state no law

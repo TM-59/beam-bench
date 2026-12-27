@@ -56,6 +56,19 @@ The computed load is an upper bound and its error falls as $h^4$: the observed o
 | Warren trusses of 2 to 10 panels against the method of sections | $2.2 \times 10^{-14}$ | $1 \times 10^{-10}$ |
 | Three-bar truss (one redundant member), five angles | $2.5 \times 10^{-16}$ | $1 \times 10^{-10}$ |
 
+### Stress concentration around a hole
+
+At the edge of a round hole in a wide plate under the tension $\sigma$ the hoop stress is $\sigma(1 - 2\cos 2\theta)$: three times the remote stress across the tension, whatever the size of the hole. `hole_plate_stress` finds the stresses with biquadratic finite elements, without using the closed form ([src/hole.c](src/hole.c), theory in [docs/theory/04-stress-concentration.md](docs/theory/04-stress-concentration.md)).
+
+![Hoop stress along the edge of the hole](docs/theory/figures/hole-edge.svg)
+
+| Check ($24 \times 12$ elements, $\nu = 0.3$) | Measured | Theory | Tolerance |
+|---|---|---|---|
+| Peak, outer radius $40a$ | $3.0137\sigma$ | $3\sigma$ (Kirsch) | 2 % |
+| Edge along the tension | $-1.0125\sigma$ | $-\sigma$ | $0.06\sigma$ |
+| Peak, outer radius $5a$ | $3.3873\sigma$ | $3.3854\sigma$ (round plate, exact) | 2 % |
+| Order of the error of the peak, last doubling | 1.92 | 2 | at least 1.8 |
+
 ## Running
 
 ```sh
@@ -70,7 +83,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Mechanics of materials and structures: Stress concentration around a hole, Fatigue life with S–N curves and Miner's rule, Natural frequencies of a beam, Torsion of circular shafts, Mohr's circle and principal stresses, Thin-walled pressure vessels.
+Mechanics of materials and structures: Fatigue life with S–N curves and Miner's rule, Natural frequencies of a beam, Torsion of circular shafts, Mohr's circle and principal stresses, Thin-walled pressure vessels.
 
 ## License
 

@@ -28,3 +28,11 @@ L = 2 m, EI = 2e5 N m^2, P = 1 kN, q = 500 N/m. e_n is the largest nodal error o
 | truss-shape.svg | Warren truss, 6 panels, EA = 2e8 N | 12 members in tension, 11 in compression, midspan deflection 8.993271 mm |
 | truss-forces.svg | the same truss | largest bottom chord force 51.000000 kN, largest top chord force -54.000000 kN, M / h at midspan 54.000000 kN; largest difference 1.4e-13 kN |
 | truss-three-bar.svg | 45 degrees | vertical 0.585786438 P, inclined 0.292893219 P |
+| hole-edge.svg | outer radius 40 a, 24 x 12 elements, nu = 0.3 | peak 3.013702 sigma at 90 degrees, -1.012528 sigma at 0 |
+| hole-section.svg | Kirsch at r = 5 a | 1.022400 sigma across the tension, 0.017600 sigma along it |
+| hole-outer.svg | outer radius 3 a | peak 4.218712 sigma (exact 4.218750 sigma) |
+| hole-outer.svg | outer radius 4 a | peak 3.627943 sigma (exact 3.626667 sigma) |
+| hole-outer.svg | outer radius 5 a | peak 3.387279 sigma (exact 3.385417 sigma) |
+| hole-outer.svg | outer radius 10 a | peak 3.095047 sigma (exact 3.091521 sigma) |
+| hole-outer.svg | outer radius 20 a | peak 3.028184 sigma (exact 3.022594 sigma) |
+| hole-outer.svg | outer radius 40 a | peak 3.013702 sigma (exact 3.005631 sigma) |

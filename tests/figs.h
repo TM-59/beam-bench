@@ -13,5 +13,6 @@ const char *fig_path(const char *name);
 /* One per model, in tests/figs_<model>.c. Returns 0. */
 int figs_buckling(void);
 int figs_truss(void);
+int figs_hole(void);
 
 #endif
