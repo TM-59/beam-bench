@@ -16,4 +16,11 @@ int hermite_dofs(int elements, BeamEnd left, BeamEnd right, int *dof);
 /* Add the same element matrix e for every element to the n x n row-major matrix m. */
 void hermite_assemble(int elements, const int *dof, double e[4][4], int n, double *m);
 
+/* The consistent mass matrix of int w^2 dx of an element of length h, in the same order. */
+void hermite_mass(double h, double m[4][4]);
+
+/* The nodal deflections of the eigenvector in column j of the n x n matrix x, scaled so that the
+ * largest is 1. */
+void hermite_shape(const double *x, int n, int j, const int *dof, int elements, double *shape);
+
 #endif

@@ -1,6 +1,8 @@
-/* Beam finite elements with cubic Hermite shape functions (S05 of docs/theory/02-column-buckling.md).
- */
+/* Beam finite elements with cubic Hermite shape functions (S05 of docs/theory/02-column-buckling.md and
+ * S14 of docs/theory/06-beam-vibration.md). */
 #include "hermite.h"
+
+#include <math.h>
 
 void hermite_element(double h, double k[4][4], double g[4][4])
 {
@@ -42,5 +44,30 @@ void hermite_assemble(int elements, const int *dof, double e[4][4], int n, doubl
                 }
             }
         }
+    }
+}
+
+void hermite_mass(double h, double m[4][4])
+{
+    const double ms[4][4] = {{156, 22 * h, 54, -13 * h},
+                             {22 * h, 4 * h * h, 13 * h, -3 * h * h},
+                             {54, 13 * h, 156, -22 * h},
+                             {-13 * h, -3 * h * h, -22 * h, 4 * h * h}};
+    for (int i = 0; i < 4; i++) {
+        for (int j = 0; j < 4; j++) {
+            m[i][j] = ms[i][j] * h / 420;
+        }
+    }
+}
+
+void hermite_shape(const double *x, int n, int j, const int *dof, int elements, double *shape)
+{
+    double top = 0;
+    for (int i = 0; i <= elements; i++) {
+        shape[i] = dof[2 * i] >= 0 ? x[dof[2 * i] * n + j] : 0;
+        top = fabs(shape[i]) > fabs(top) ? shape[i] : top;
+    }
+    for (int i = 0; i <= elements; i++) {
+        shape[i] /= top;
     }
 }

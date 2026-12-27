@@ -7,19 +7,6 @@
 #include <math.h>
 #include <stdlib.h>
 
-/* The nodal deflections of the eigenvector column j of x, scaled so that the largest is 1. */
-static void nodal_shape(const double *x, int n, int j, const int *dof, int elements, double *shape)
-{
-    double top = 0;
-    for (int i = 0; i <= elements; i++) {
-        shape[i] = dof[2 * i] >= 0 ? x[dof[2 * i] * n + j] : 0;
-        top = fabs(shape[i]) > fabs(top) ? shape[i] : top;
-    }
-    for (int i = 0; i <= elements; i++) {
-        shape[i] /= top;
-    }
-}
-
 int column_buckling(double length, double ei, BeamEnd left, BeamEnd right, int elements, int modes,
                     double *load, double *shape)
 {
@@ -45,7 +32,7 @@ int column_buckling(double length, double ei, BeamEnd left, BeamEnd right, int e
         for (int j = 0; j < modes && rc == 0; j++) {
             load[j] = ei / (length * length) / mu[n - 1 - j];
             if (shape) {
-                nodal_shape(x, n, n - 1 - j, dof, elements, shape + j * (elements + 1));
+                hermite_shape(x, n, n - 1 - j, dof, elements, shape + j * (elements + 1));
             }
         }
     }
