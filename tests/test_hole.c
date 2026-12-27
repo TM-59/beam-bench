@@ -10,13 +10,13 @@
 static const double PI = 3.14159265358979323846;
 static const double A = 0.01, SIGMA = 1e8; /* a hole of 20 mm under 100 MPa */
 
-enum { NR = 24, NT = 12, NODES = (2 * NR + 1) * (2 * NT + 1) };
+enum { NR = 24, NT = 12, NODES = (2 * NR + 1) * (2 * NT + 1), MOST = 129 * 65 };
 
-static HoleStress out[NODES];
+static HoleStress out[MOST];
 
 static int solve(double outer, double nu, int nr, int nt)
 {
-    for (int i = 0; i < NODES; i++) {
+    for (int i = 0; i < MOST; i++) {
         out[i] = (HoleStress){NAN, NAN, NAN, NAN, NAN};
     }
     HolePlate p = {A, outer, SIGMA, nu, nr, nt};
@@ -119,20 +119,24 @@ static void test_hole_outer_radius(void)
     CHECK(compared == 5);
 }
 
-/* S09: the error of the peak falls with every refinement. */
+/* S09: the error of the peak falls as h^2 once the mesh resolves the edge. On the coarsest meshes it
+ * changes sign, so it need not fall there; those two are printed and not judged. */
 static void test_hole_convergence(void)
 {
-    double e[4], want = finite_peak(10);
+    double e[6], want = finite_peak(10);
     int compared = 0;
-    for (int k = 0; k < 4; k++) {
-        int nt = 1 << k; /* 1, 2, 4, 8 by twice as many in the radial direction */
+    for (int k = 0; k < 6; k++) {
+        int nt = 1 << k; /* 1, 2, 4, ..., 32 by twice as many in the radial direction */
         compared += solve(10 * A, 0.3, 2 * nt, nt) == 0;
         e[k] = fabs(out[2 * nt].tt / SIGMA / want - 1);
     }
-    printf("  relative error of the peak: %.3e, %.3e, %.3e, %.3e\n", e[0], e[1], e[2], e[3]);
-    CHECK(e[1] < e[0] && e[2] < e[1] && e[3] < e[2]);
+    double order = log2(e[4] / e[5]);
+    printf("  relative error of the peak: %.3e, %.3e, %.3e, %.3e, %.3e, %.3e; order %.3f\n", e[0],
+           e[1], e[2], e[3], e[4], e[5], order);
+    CHECK(e[3] < e[2] && e[4] < e[3] && e[5] < e[4]);
     CHECK_LE(e[3], 1e-2);
-    CHECK(compared == 4);
+    CHECK(order >= 1.8);
+    CHECK(compared == 6);
 }
 
 static void test_hole_refusals(void)
