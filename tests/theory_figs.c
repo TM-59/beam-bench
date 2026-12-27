@@ -1,21 +1,22 @@
 /* Regenerates the figures of docs/theory and the measured values quoted there:
  *   ./theory_figs docs/theory/figures
- * Every deflection is computed by src/beam.c; nothing is drawn by hand. */
+ * Every deflection is computed by the models in src/; nothing is drawn by hand. */
 #include "../src/beam.h"
 #include "../src/svg.h"
+#include "figs.h"
 
 #include <math.h>
 #include <stdio.h>
 #include <string.h>
 
 static char dir[512];
-static FILE *values;
+FILE *values;
 
 static const double L = 2.0, EI = 2.0e5, P = 1000.0, Q = 500.0;
 
 enum { NFIG = 20, NFINE = 200, NMAX = 320 };
 
-static const char *path(const char *name)
+const char *fig_path(const char *name)
 {
     static char buf[600];
     snprintf(buf, sizeof buf, "%s/%s", dir, name);
@@ -126,7 +127,7 @@ static int curves(const char *file, const char *title, int first, int count)
     }
     Chart ch = {title, "x (m)", "deflection (mm), drawn downwards", 0, L, 1.1 * low, -0.9 * low,
                 NULL, 0, 5};
-    return svg_plot(path(file), &ch, s, 2 * count);
+    return svg_plot(fig_path(file), &ch, s, 2 * count);
 }
 
 /* S01: the mirror image, free at x = 0 and clamped at x = L. */
@@ -190,7 +191,7 @@ static int convergence(void)
     }
     Chart ch = {"Largest error against the number of intervals", "log10 n", "log10 e_n", lx[0] - 0.1,
                 lx[K - 1] + 0.1, lo - 0.3, ref[0] + 1.1, NULL, 0, 5};
-    return svg_plot(path("convergence.svg"), &ch, s, 6);
+    return svg_plot(fig_path("convergence.svg"), &ch, s, 6);
 }
 
 int main(int argc, char **argv)
@@ -200,7 +201,7 @@ int main(int argc, char **argv)
         return 2;
     }
     strcpy(dir, argv[1]);
-    values = fopen(path("values.md"), "w");
+    values = fopen(fig_path("values.md"), "w");
     if (!values) {
         perror("values.md");
         return 1;
@@ -210,7 +211,8 @@ int main(int argc, char **argv)
                     "the largest nodal error over the largest closed-form deflection.\n\n"
                     "| Figure | Point | Value |\n|---|---|---|\n");
     int bad = curves("cantilever.svg", "Cantilever deflection", 0, 2) | mirror() |
-              curves("supported.svg", "Beams supported at both ends", 2, 3) | convergence();
+              curves("supported.svg", "Beams supported at both ends", 2, 3) | convergence() |
+              figs_buckling() | figs_truss();
     if (fclose(values) != 0 || bad) {
         fprintf(stderr, "theory_figs: could not write every figure\n");
         return 1;

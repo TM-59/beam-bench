@@ -17,3 +17,14 @@ L = 2 m, EI = 2e5 N m^2, P = 1 kN, q = 500 N/m. e_n is the largest nodal error o
 | convergence.svg | pinned, uniform | e_n for n = 10..320: 8.000e-03, 2.000e-03, 5.000e-04, 1.250e-04, 3.125e-05, 7.811e-06; order 80 to 160: 2.000, 160 to 320: 2.000 |
 | convergence.svg | pinned, midspan load | e_n for n = 10..320: 2.000e-02, 5.000e-03, 1.250e-03, 3.125e-04, 7.812e-05, 1.953e-05; order 80 to 160: 2.000, 160 to 320: 2.000 |
 | convergence.svg | clamped, uniform | e_n for n = 10..320: 8.000e-02, 2.000e-02, 5.000e-03, 1.250e-03, 3.125e-04, 7.812e-05; order 80 to 160: 2.000, 160 to 320: 2.000 |
+| buckling-loads.svg | pinned-pinned, L = 2 m, 20 elements | 493.481 kN (Euler 493.480 kN), relative difference 8.44e-07 |
+| buckling-loads.svg | clamped-free, L = 2 m, 20 elements | 123.370 kN (Euler 123.370 kN), relative difference 5.28e-08 |
+| buckling-loads.svg | clamped-clamped, L = 2 m, 20 elements | 1973.947 kN (Euler 1973.921 kN), relative difference 1.35e-05 |
+| buckling-loads.svg | clamped-pinned, L = 2 m, 20 elements | 1009.540 kN (Euler 1009.536 kN), relative difference 3.53e-06 |
+| buckling-convergence.svg | pinned-pinned | relative error with 2, 4, 8, 16 elements: 7.522e-03, 5.121e-04, 3.277e-05, 2.060e-06; order 8 to 16: 3.991 |
+| buckling-convergence.svg | clamped-free | relative error with 2, 4, 8, 16 elements: 5.121e-04, 3.277e-05, 2.060e-06, 1.290e-07; order 8 to 16: 3.998 |
+| buckling-convergence.svg | clamped-clamped | relative error with 2, 4, 8, 16 elements: 1.321e-02, 7.522e-03, 5.121e-04, 3.277e-05; order 8 to 16: 3.966 |
+| buckling-convergence.svg | clamped-pinned | relative error with 2, 4, 8, 16 elements: 2.566e-02, 2.055e-03, 1.357e-04, 8.599e-06; order 8 to 16: 3.980 |
+| truss-shape.svg | Warren truss, 6 panels, EA = 2e8 N | 12 members in tension, 11 in compression, midspan deflection 8.993271 mm |
+| truss-forces.svg | the same truss | largest bottom chord force 51.000000 kN, largest top chord force -54.000000 kN, M / h at midspan 54.000000 kN; largest difference 1.4e-13 kN |
+| truss-three-bar.svg | 45 degrees | vertical 0.585786438 P, inclined 0.292893219 P |
