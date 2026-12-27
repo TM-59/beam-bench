@@ -10,6 +10,7 @@ Why the models are correct, from the repository alone: every law and formula the
 ## Pages
 
 1. [Euler–Bernoulli beam deflection](01-beam-deflection.md) — the cantilever, beams supported at both ends, the discrete problem and its order of accuracy
+2. [Euler buckling of columns](02-column-buckling.md) — the buckling load for four pairs of ends, the finite-element load as an upper bound
 
 ## How the pieces depend on each other
 
@@ -17,6 +18,8 @@ Why the models are correct, from the repository alone: every law and formula the
 flowchart TD
     S01["S01 cantilever: PL^3/(3EI), qL^4/(8EI)"] --> S03["S03 unique exactly when the supports hold; error falls as h^2"]
     S02["S02 pinned and clamped at both ends: 5qL^4/(384EI), PL^3/(48EI), qL^4/(384EI)"] --> S03
+    S04["S04 buckling load pi^2 EI / (KL)^2"] --> S05["S05 finite-element load: upper bound, error falls as h^4"]
+    S01 --> S04
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -26,6 +29,8 @@ flowchart TD
 | S01 | A cantilever clamped at $x = 0$ satisfies $EI\,w'''' = q$ with $w(0) = w'(0) = 0$, $w''(L) = 0$, $EI\,w'''(L) = -P$; its tip deflects by $PL^3 / (3EI)$ under a tip load and $qL^4 / (8EI)$ under a uniform load, and clamping the other end gives the mirror image | [1](01-beam-deflection.md) | `figures/cantilever.svg` | `src/beam.c#beam_deflection` | `tests/test_beam.c#test_cantilever` |
 | S02 | Pinned at both ends, the midspan deflection is $5qL^4 / (384EI)$ under a uniform load and $PL^3 / (48EI)$ under a midspan point load; clamped at both ends it is $qL^4 / (384EI)$ | [1](01-beam-deflection.md) | `figures/supported.svg` | `src/beam.c#beam_deflection` | `tests/test_beam.c#test_supported_beams` |
 | S03 | The finite-difference system has a unique solution exactly when the supports exclude a rigid-body motion, and then its largest error falls as $h^2$ | [1](01-beam-deflection.md) | `figures/convergence.svg` | `src/beam.c#beam_deflection` | `tests/test_beam.c#test_second_order_convergence`, `tests/test_beam.c#test_rejects_mechanisms` |
+| S04 | A column under the end load $P$ satisfies $EI\,w'''' + P\,w'' = 0$ and buckles at $P_{cr} = \pi^2 EI / (KL)^2$ with $K = 1, 2, 0.5, 0.699156$ for pinned–pinned, clamped–free, clamped–clamped and clamped–pinned ends | [2](02-column-buckling.md) | `figures/buckling-shapes.svg`, `figures/buckling-loads.svg` | `src/buckling.c#column_buckling` | `tests/test_buckling.c#test_euler_loads`, `tests/test_buckling.c#test_buckling_shapes`, `tests/test_buckling.c#test_buckling_refusals` |
+| S05 | The buckling load is the minimum of $\int EI\,w''^2 / \int w'^2$, so the finite-element load is an upper bound, and its relative error falls as $h^4$ | [2](02-column-buckling.md) | `figures/buckling-convergence.svg` | `src/buckling.c#column_buckling` | `tests/test_buckling.c#test_buckling_convergence` |
 
 ## Checks and tolerances
 
@@ -37,6 +42,10 @@ The test beam has $L = 2$ m and $EI = 2 \times 10^5$ N m² (a steel section with
 | `test_supported_beams` | $n = 100$: the midspan deflection of the pinned–pinned beam under $q$ and under $P$ at midspan and of the clamped–clamped beam under $q$ against $5qL^4 / (384EI)$, $PL^3 / (48EI)$ and $qL^4 / (384EI)$; the curve error of each on all 101 nodes | 0.1 %; 0.1 % |
 | `test_second_order_convergence` | the five beams of S01 and S02 at $n = 20, 40, 80, 160$: $e_n$ falls with every doubling; the observed order $\log_2 (e_{80} / e_{160})$; all five beams compared | strictly; $[1.9, 2.1]$; exact |
 | `test_rejects_mechanisms` | the clamped–free, pinned–pinned, clamped–pinned and clamped–clamped beams return 0; the pinned–free, free–pinned and free–free beams, $n = 3$, $L = 0$, $EI = 0$ and a point load at $x = 1.5 L$ return $-1$ | exact |
+| `test_euler_loads` | $L = 2$ m, $EI = 2 \times 10^5$ N m², 20 elements, four pairs of ends: the lowest load against $\pi^2 EI / (KL)^2$; the three lowest loads against the roots of the characteristic equations; the column with its ends exchanged | 0.5 %; 0.5 %; $1 \times 10^{-9}$ |
+| `test_buckling_shapes` | 20 elements, four pairs of ends: the lowest shape on all 21 nodes against the closed form, both scaled to a largest value of 1 | $1 \times 10^{-3}$ |
+| `test_buckling_convergence` | four pairs of ends with 4, 8 and 16 elements: the relative error is positive and falls with every doubling; the observed order between 8 and 16 | strictly; $[3.8, 4.2]$ |
+| `test_buckling_refusals` | a clamped–free column is solved; pinned–free, free–pinned and free–free columns, $L = 0$, $EI < 0$, one element and more modes than degrees of freedom return $-1$ | exact |
 | `test_worse_keeps_nan` | the helper `worse` that folds the largest error: `worse(NaN, 1)` and `worse(1, NaN)` are NaN, so an error seeded with NaN for a refused call stays NaN; `worse(1, 2)` and `worse(2, 1)` are 2 | exact |
 
 ## Public functions that state no law
@@ -46,4 +55,6 @@ These are plumbing; they appear here so that the check can tell "not a law" from
 | Function | What it is |
 |---|---|
 | `src/linalg.c#solve_linear` | Gaussian elimination with partial pivoting; refuses a system whose pivot vanishes |
+| `src/hermite.c#hermite_element`, `src/hermite.c#hermite_dofs`, `src/hermite.c#hermite_assemble` | the element matrices, the free degrees of freedom and the assembly of cubic Hermite beam elements |
+| `src/linalg.c#symmetric_eigen` | eigenvalues and eigenvectors of $\mathbf{A}\mathbf{x} = \lambda\mathbf{B}\mathbf{x}$ by Cholesky reduction and Jacobi rotations |
 | `src/svg.c#svg_plot` | writes the line and point charts of this handbook (`make theory-figs`) |

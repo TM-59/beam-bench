@@ -35,7 +35,7 @@ with the effective length factor $K$ of the end conditions:
 
 **Code.** `column_buckling` in `src/buckling.c` divides the column into equal elements with the cubic Hermite shape functions, assembles the stiffness matrix $\mathbf{K}$ of $\int EI\,w''^2 dx$ and the geometric matrix $\mathbf{G}$ of $\int w'^2 dx$, removes the held degrees of freedom and solves $\mathbf{G}\mathbf{v} = \mu\,\mathbf{K}\mathbf{v}$; the buckling loads are $1 / \mu$. It refuses the supports that S03 refuses.
 
-**Check.** `test_euler_loads`: with 20 elements, the lowest load of each of the four columns is within 0.5 % of $\pi^2 EI / (KL)^2$ with the tabulated $K$, the three lowest loads are within 0.5 % of $EI\,k_j^2$ with $k_j L$ from the characteristic equations (solved by bisection in the test), and exchanging the ends leaves the load unchanged to $1 \times 10^{-9}$. `test_buckling_shapes`: on all 21 nodes the lowest shape is within $1 \times 10^{-3}$ of the closed form, both scaled to a largest value of 1. `test_buckling_refusals`: the three mechanisms and four kinds of bad input are refused.
+**Check.** `test_euler_loads`: with 20 elements, the lowest load of each of the four columns is within 0.5 % of $\pi^2 EI / (KL)^2$ with the tabulated $K$, the three lowest loads are within 0.5 % of $EI\,k_j^2$ with $k_j L$ from the characteristic equations (solved by bisection in the test), and exchanging the ends leaves the load unchanged to $1 \times 10^{-9}$. `test_buckling_shapes`: on all 21 nodes the lowest shape is within $1 \times 10^{-3}$ of the closed form, both scaled to a largest value of 1. `test_buckling_refusals`: the three mechanisms and four kinds of bad input are refused. Measured for $L = 2$ m and $EI = 2 \times 10^5$ N m²: 493.481, 123.370, 1973.947 and 1009.540 kN against 493.480, 123.370, 1973.921 and 1009.536 kN (relative $8.4 \times 10^{-7}$, $5.3 \times 10^{-8}$, $1.4 \times 10^{-5}$ and $3.5 \times 10^{-6}$).
 
 ## S05 — The finite-element load is an upper bound whose error falls as h⁴
 
@@ -55,4 +55,4 @@ The finite-element load $P_h$ is the minimum of the same quotient over the piece
 
 **Code.** `column_buckling` in `src/buckling.c`, as in S04.
 
-**Check.** `test_buckling_convergence`: for each of the four columns the relative error with 4, 8 and 16 elements is positive and falls with every doubling, and the observed order between 8 and 16 elements lies in $[3.8, 4.2]$.
+**Check.** `test_buckling_convergence`: for each of the four columns the relative error with 4, 8 and 16 elements is positive and falls with every doubling, and the observed order between 8 and 16 elements lies in $[3.8, 4.2]$. Measured orders: 3.991, 3.998, 3.966 and 3.980. With only two elements the clamped–clamped column is still outside the range where the error falls as $h^4$ ($1.3 \times 10^{-2}$ against $7.5 \times 10^{-3}$ with four).

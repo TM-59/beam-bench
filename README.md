@@ -27,6 +27,23 @@ What `make test` compares with theory (measured on the current code; $L = 2$ m, 
 | Observed order of the largest error, 80 to 160 intervals | 2.000 for all five beams | 2 | $[1.9, 2.1]$ |
 | Supports | 4 of 4 held beams solved; pinned–free, free–pinned, free–free and 4 bad inputs refused | unique exactly when no rigid-body motion is possible | exact |
 
+### Euler buckling of columns
+
+A slender column under the end load $P$ satisfies $EI\,w'''' + P\,w'' = 0$ and stays straight up to $P_{cr} = \pi^2 EI / (KL)^2$, where the effective length factor $K$ depends only on the ends. `column_buckling` finds the load as an eigenvalue of cubic Hermite beam elements with a geometric stiffness matrix ([src/buckling.c](src/buckling.c), theory in [docs/theory/02-column-buckling.md](docs/theory/02-column-buckling.md)).
+
+![Lowest buckling shapes of the four columns](docs/theory/figures/buckling-shapes.svg)
+
+Measured with 20 elements, $L = 2$ m, $EI = 2 \times 10^5$ N m² (tolerance 0.5 %):
+
+| Ends | $K$ | Measured | $\pi^2 EI / (KL)^2$ | Relative difference |
+|---|---|---|---|---|
+| Pinned–pinned | 1 | 493.481 kN | 493.480 kN | $8.4 \times 10^{-7}$ |
+| Clamped–free | 2 | 123.370 kN | 123.370 kN | $5.3 \times 10^{-8}$ |
+| Clamped–clamped | 0.5 | 1973.947 kN | 1973.921 kN | $1.4 \times 10^{-5}$ |
+| Clamped–pinned | 0.699156 | 1009.540 kN | 1009.536 kN | $3.5 \times 10^{-6}$ |
+
+The computed load is an upper bound and its error falls as $h^4$: the observed order between 8 and 16 elements is 3.97 to 4.00.
+
 ## Running
 
 ```sh
@@ -41,7 +58,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Mechanics of materials and structures: Euler buckling load of columns, Truss analysis by the finite element method, Stress concentration around a hole, Fatigue life with S–N curves and Miner's rule, Natural frequencies of a beam, Torsion of circular shafts, Mohr's circle and principal stresses, Thin-walled pressure vessels.
+Mechanics of materials and structures: Truss analysis by the finite element method, Stress concentration around a hole, Fatigue life with S–N curves and Miner's rule, Natural frequencies of a beam, Torsion of circular shafts, Mohr's circle and principal stresses, Thin-walled pressure vessels.
 
 ## License
 

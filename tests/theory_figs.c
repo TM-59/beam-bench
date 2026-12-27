@@ -211,7 +211,8 @@ int main(int argc, char **argv)
                     "the largest nodal error over the largest closed-form deflection.\n\n"
                     "| Figure | Point | Value |\n|---|---|---|\n");
     int bad = curves("cantilever.svg", "Cantilever deflection", 0, 2) | mirror() |
-              curves("supported.svg", "Beams supported at both ends", 2, 3) | convergence();
+              curves("supported.svg", "Beams supported at both ends", 2, 3) | convergence() |
+              figs_buckling();
     if (fclose(values) != 0 || bad) {
         fprintf(stderr, "theory_figs: could not write every figure\n");
         return 1;
