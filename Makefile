@@ -4,7 +4,7 @@ LDLIBS  += -lm
 PYTHON  ?= python3
 
 # Each model is src/<model>.c with tests/test_<model>.c.
-MODELS  := beam buckling truss
+MODELS  := beam buckling truss hole fatigue vibration
 SRC     := $(MODELS:%=src/%.c) src/hermite.c src/linalg.c
 TESTS   := $(MODELS:%=test_%)
 HEADERS := $(wildcard src/*.h)
