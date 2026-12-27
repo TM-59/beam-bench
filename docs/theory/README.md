@@ -45,4 +45,5 @@ These are plumbing; they appear here so that the check can tell "not a law" from
 
 | Function | What it is |
 |---|---|
+| `src/linalg.c#solve_linear` | Gaussian elimination with partial pivoting; refuses a system whose pivot vanishes |
 | `src/svg.c#svg_plot` | writes the line and point charts of this handbook (`make theory-figs`) |
