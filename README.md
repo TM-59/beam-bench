@@ -82,11 +82,26 @@ Basquin's law $S = \sigma_f'(2N)^b$ gives the life at one stress amplitude, Mine
 | Three-level block program, six orders | cycles 140 884 to 146 326 | the same cycles, block by block | 1 cycle |
 | Rainflow example of ASTM E1049 | 0.5, 1.5, 0.5, 1, 0.5 cycles | the standard | exact |
 
+### Natural frequencies of a beam
+
+A uniform beam with the mass per length $\rho A$ rings at $\omega_n = (\beta_n L)^2 \sqrt{EI / (\rho A L^4)}$, where $\beta_n L$ solves the frequency equation of its ends. `beam_frequencies` finds the frequencies and the mode shapes with Hermite beam elements and a consistent mass matrix, for any pair of clamped, pinned and free ends ([src/vibration.c](src/vibration.c), theory in [docs/theory/06-beam-vibration.md](docs/theory/06-beam-vibration.md)).
+
+![The three lowest shapes of the cantilever](docs/theory/figures/vibration-modes.svg)
+
+Measured with 20 elements (tolerance 0.5 % on $\omega_n$):
+
+| Ends | $\beta_n L$ measured | Roots of the frequency equation |
+|---|---|---|
+| Clamped–free | 1.875104, 4.694096, 7.854822 | 1.875104, 4.694091, 7.854757 |
+| Pinned–pinned | 3.141593, 6.283206, 9.424938 | 3.141593, 6.283185, 9.424778 |
+| Clamped–clamped | 4.730046, 7.853269, 10.995954 | 4.730041, 7.853205, 10.995608 |
+| Clamped–pinned | 3.926604, 7.068621, 10.210415 | 3.926602, 7.068583, 10.210176 |
+
 ## Running
 
 ```sh
 make               # build the tests and the figure generator
-make test          # the models against theory (under a second)
+make test          # the models against theory (about a second)
 make check         # build, tests and the theory handbook check
 make theory-figs   # regenerate docs/theory/figures and values.md
 make theory-check  # docs/theory against the code
@@ -96,7 +111,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Mechanics of materials and structures: Natural frequencies of a beam, Torsion of circular shafts, Mohr's circle and principal stresses, Thin-walled pressure vessels.
+Mechanics of materials and structures: Torsion of circular shafts, Mohr's circle and principal stresses, Thin-walled pressure vessels.
 
 ## License
 

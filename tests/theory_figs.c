@@ -212,7 +212,8 @@ int main(int argc, char **argv)
                     "| Figure | Point | Value |\n|---|---|---|\n");
     int bad = curves("cantilever.svg", "Cantilever deflection", 0, 2) | mirror() |
               curves("supported.svg", "Beams supported at both ends", 2, 3) | convergence() |
-              figs_buckling() | figs_truss() | figs_hole() | figs_fatigue();
+              figs_buckling() | figs_truss() | figs_hole() | figs_fatigue() |
+              figs_vibration();
     if (fclose(values) != 0 || bad) {
         fprintf(stderr, "theory_figs: could not write every figure\n");
         return 1;

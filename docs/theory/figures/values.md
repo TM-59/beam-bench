@@ -45,3 +45,11 @@ L = 2 m, EI = 2e5 N m^2, P = 1 kN, q = 500 N/m. e_n is the largest nodal error o
 | fatigue-sn.svg | 200 MPa | N = 4882812.5000, failure in cycle 4882813 |
 | fatigue-damage.svg | 100 x 400 MPa, 1000 x 300 MPa, 5000 x 250 MPa | damage 0.042318 per program, 6100 / damage = 144146 cycles; failure in cycle 140884 with the largest first, 146326 with the smallest first |
 | fatigue-rainflow.svg | ASTM E1049 example, in the order of counting | range 3: 0.5, range 4: 0.5, range 4: 1.0, range 8: 0.5, range 9: 0.5, range 8: 0.5, range 6: 0.5 |
+| vibration-modes.svg | clamped-free, 20 elements | beta L = 1.875104, 4.694096, 7.854822 (roots 1.875104, 4.694091, 7.854757) |
+| vibration-convergence.svg | clamped-free | relative error with 2, 4, 8, 16 elements: 4.834e-04, 3.271e-05, 2.083e-06, 1.307e-07; order 8 to 16: 3.995 |
+| vibration-modes.svg | pinned-pinned, 20 elements | beta L = 3.141593, 6.283206, 9.424938 (roots 3.141593, 6.283185, 9.424778) |
+| vibration-convergence.svg | pinned-pinned | relative error with 2, 4, 8, 16 elements: 3.947e-03, 2.597e-04, 1.644e-05, 1.031e-06; order 8 to 16: 3.995 |
+| vibration-modes.svg | clamped-clamped, 20 elements | beta L = 4.730046, 7.853269, 10.995954 (roots 4.730041, 7.853205, 10.995608) |
+| vibration-convergence.svg | clamped-clamped | relative error with 2, 4, 8, 16 elements: 1.621e-02, 1.327e-03, 8.441e-05, 5.297e-06; order 8 to 16: 3.994 |
+| vibration-modes.svg | clamped-pinned, 20 elements | beta L = 3.926604, 7.068621, 10.210415 (roots 3.926602, 7.068583, 10.210176) |
+| vibration-convergence.svg | clamped-pinned | relative error with 2, 4, 8, 16 elements: 9.250e-03, 6.318e-04, 4.010e-05, 2.516e-06; order 8 to 16: 3.994 |

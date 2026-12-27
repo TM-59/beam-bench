@@ -15,5 +15,6 @@ int figs_buckling(void);
 int figs_truss(void);
 int figs_hole(void);
 int figs_fatigue(void);
+int figs_vibration(void);
 
 #endif

@@ -14,6 +14,7 @@ Why the models are correct, from the repository alone: every law and formula the
 3. [Pin-jointed trusses](03-truss.md) — the direct stiffness method against the method of joints and the method of sections, the three-bar truss, mechanisms
 4. [Stress concentration around a hole](04-stress-concentration.md) — Kirsch's stresses with the peak of three times the remote tension, the peak in a round plate of finite radius
 5. [Fatigue life](05-fatigue.md) — S–N curves, Miner's rule for block loading, rainflow counting
+6. [Natural frequencies of a beam](06-beam-vibration.md) — the frequencies and mode shapes for four pairs of ends, rigid-body modes, the finite-element frequency as an upper bound
 
 ## How the pieces depend on each other
 
@@ -27,6 +28,8 @@ flowchart TD
     S08["S08 Kirsch: hoop stress sigma (1 - 2 cos 2 theta), peak 3 sigma"] --> S09["S09 finite plate: higher peak, falls to 3 sigma as (a/R)^2"]
     S10["S10 Basquin: S = sigma_f (2N)^b"] --> S11["S11 Miner: failure when the sum of n/N is 1"]
     S12["S12 rainflow counting of an irregular history"] --> S11
+    S13["S13 natural frequencies (beta L)^2 sqrt(EI / (rho A L^4))"] --> S14["S14 finite-element frequency: upper bound, error falls as h^4"]
+    S01 --> S13
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -45,6 +48,8 @@ flowchart TD
 | S10 | Basquin's law $S = \sigma_f'(2N)^b$ gives the cycles to failure $N = \tfrac12 (S / \sigma_f')^{1/b}$ at a constant amplitude | [5](05-fatigue.md) | `figures/fatigue-sn.svg` | `src/fatigue.c#basquin_life`, `src/fatigue.c#cycles_to_failure` | `tests/test_fatigue.c#test_constant_amplitude`, `tests/test_fatigue.c#test_fatigue_limit_and_refusals` |
 | S11 | Under repeated blocks the part fails when $\sum n_i / N_i = 1$, after $\sum n_i / \sum (n_i / N_i)$ cycles to within one program, whatever the order | [5](05-fatigue.md) | `figures/fatigue-damage.svg` | `src/fatigue.c#miner_damage`, `src/fatigue.c#cycles_to_failure` | `tests/test_fatigue.c#test_block_loading`, `tests/test_fatigue.c#test_equivalent_amplitude` |
 | S12 | Rainflow counting splits an irregular history of $r$ peaks and valleys into full and half cycles that add up to $(r - 1) / 2$ | [5](05-fatigue.md) | `figures/fatigue-rainflow.svg` | `src/fatigue.c#rainflow` | `tests/test_fatigue.c#test_rainflow_example`, `tests/test_fatigue.c#test_rainflow_blocks` |
+| S13 | A uniform beam vibrates freely at $\omega_n = (\beta_n L)^2\sqrt{EI / (\rho A L^4)}$ with $\beta_n L$ from the frequency equation of its ends, $\beta_1 L = 1.875104$ for the cantilever; motions as a rigid body have $\omega = 0$ | [6](06-beam-vibration.md) | `figures/vibration-modes.svg` | `src/vibration.c#beam_frequencies` | `tests/test_vibration.c#test_natural_frequencies`, `tests/test_vibration.c#test_cantilever_shapes`, `tests/test_vibration.c#test_rigid_body_modes`, `tests/test_vibration.c#test_vibration_refusals` |
+| S14 | With a consistent mass matrix the lowest computed frequency is an upper bound and its relative error falls as $h^4$ | [6](06-beam-vibration.md) | `figures/vibration-convergence.svg` | `src/vibration.c#beam_frequencies` | `tests/test_vibration.c#test_vibration_convergence` |
 
 ## Checks and tolerances
 
@@ -75,6 +80,11 @@ The test beam has $L = 2$ m and $EI = 2 \times 10^5$ N m² (a steel section with
 | `test_rainflow_example` | the example of ASTM E1049: the cycles counted at the ranges 3, 4, 6, 8 and 9 | exact |
 | `test_rainflow_blocks` | a sampled history of 60 sine waves each at 400, 300 and 250 MPa: the damage of the counted cycles against Miner's sum of the blocks | the damage of 4 cycles at 400 MPa |
 | `test_fatigue_limit_and_refusals` | infinite life below the fatigue limit; 1000 harmless cycles between two harmful ones; a positive exponent, a zero amplitude and a history of one point refused | exact; one program; exact |
+| `test_natural_frequencies` | $L = 2$ m, $EI = 2 \times 10^5$ N m², $\rho A = 9.42$ kg/m, 20 elements, four pairs of ends: the three lowest frequencies against the roots of the frequency equations, and against 1.8751, 4.6941, 7.8548 for the cantilever; the beam with its ends exchanged | 0.5 %; $1 \times 10^{-8}$ |
+| `test_cantilever_shapes` | the three lowest shapes on all 21 nodes against the closed form, scaled to 1 at the tip | $1 \times 10^{-3}$ |
+| `test_vibration_convergence` | four pairs of ends with 4, 8 and 16 elements: the relative error of $\omega_1$ is positive and falls with every doubling; the observed order between 8 and 16 | strictly; $[3.8, 4.2]$ |
+| `test_rigid_body_modes` | the two rigid motions of a free–free and the one of a pinned–free beam over the lowest elastic frequency; the elastic frequencies against the clamped–clamped and clamped–pinned roots | $1 \times 10^{-2}$; 0.5 % |
+| `test_vibration_refusals` | as many modes as degrees of freedom are solved; one more, $L = 0$, $EI = 0$, $\rho A = 0$ and one element return $-1$ | exact |
 | `test_worse_keeps_nan` | the helper `worse` that folds the largest error: `worse(NaN, 1)` and `worse(1, NaN)` are NaN, so an error seeded with NaN for a refused call stays NaN; `worse(1, 2)` and `worse(2, 1)` are 2 | exact |
 
 ## Public functions that state no law
@@ -86,4 +96,5 @@ These are plumbing; they appear here so that the check can tell "not a law" from
 | `src/linalg.c#solve_linear` | Gaussian elimination with partial pivoting; refuses a system whose pivot vanishes |
 | `src/hermite.c#hermite_element`, `src/hermite.c#hermite_dofs`, `src/hermite.c#hermite_assemble` | the element matrices, the free degrees of freedom and the assembly of cubic Hermite beam elements |
 | `src/linalg.c#symmetric_eigen` | eigenvalues and eigenvectors of $\mathbf{A}\mathbf{x} = \lambda\mathbf{B}\mathbf{x}$ by Cholesky reduction and Jacobi rotations |
+| `src/hermite.c#hermite_mass`, `src/hermite.c#hermite_shape` | the consistent mass matrix of the same elements; the scaled nodal deflections of an eigenvector |
 | `src/svg.c#svg_plot` | writes the line and point charts of this handbook (`make theory-figs`) |
