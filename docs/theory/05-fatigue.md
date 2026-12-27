@@ -20,7 +20,7 @@ with the fatigue strength coefficient $\sigma_f'$ and the exponent $b < 0$. Doub
 
 **Code.** `basquin_life` in `src/fatigue.c` returns $N$, infinity up to the fatigue limit and NaN for a bad curve or amplitude; `cycles_to_failure` adds $1 / N$ for every cycle until the sum reaches 1.
 
-**Check.** `test_constant_amplitude`: at 400, 300, 250 and 200 MPa, $N$ equals $\tfrac{1}{2}(1000 / S)^{10}$ to $1 \times 10^{-12}$ (relative), the counted cycle of failure is $\lceil N \rceil$ within one cycle, and half the amplitude gives 1024 times the life. `test_fatigue_limit_and_refusals`: below the limit the life is infinite and the part never fails, small cycles below the limit between large ones add nothing, and bad curves, amplitudes and histories are refused.
+**Check.** `test_constant_amplitude`: at 400, 300, 250 and 200 MPa, $N$ equals $\tfrac{1}{2}(1000 / S)^{10}$ to $1 \times 10^{-12}$ (relative), the counted cycle of failure is $\lceil N \rceil$ within one cycle, and half the amplitude gives 1024 times the life. `test_fatigue_limit_and_refusals`: below the limit the life is infinite and the part never fails, small cycles below the limit between large ones add nothing, and bad curves, amplitudes and histories are refused. Measured: failure in cycles 4769, 84 676, 524 288 and 4 882 813 for $N = 4768.37$, 84 675.44, 524 288 and 4 882 812.5.
 
 ## S11 — Miner's rule: failure when Σ nᵢ/Nᵢ = 1
 
@@ -40,7 +40,7 @@ whatever the order of the blocks. With Basquin's law the program does the damage
 
 **Code.** `miner_damage` in `src/fatigue.c` is the sum over the blocks; `cycles_to_failure` applies the program one cycle at a time, with a compensated sum.
 
-**Check.** `test_block_loading`: for the program of the figure in all six orders, the counted cycle of failure is within one cycle of the closed form (whole programs, then block by block), and within one program of $N_f$; `miner_damage` equals the sum to $1 \times 10^{-12}$. `test_equivalent_amplitude`: $S_{eq}$ applied for 6100 cycles does the damage of the program, to $1 \times 10^{-12}$.
+**Check.** `test_block_loading`: for the program of the figure in all six orders, the counted cycle of failure is within one cycle of the closed form (whole programs, then block by block), and within one program of $N_f$; `miner_damage` equals the sum to $1 \times 10^{-12}$. `test_equivalent_amplitude`: $S_{eq}$ applied for 6100 cycles does the damage of the program, to $1 \times 10^{-12}$. Measured: the counted cycle is that of the closed form in all six orders, between 140 884 and 146 326, around $N_f = 144\,146$.
 
 ## S12 — Rainflow counting of an irregular history
 
@@ -56,4 +56,4 @@ whatever the order of the blocks. With Basquin's law the program does the damage
 
 **Code.** `rainflow` in `src/fatigue.c` keeps the peaks and valleys on a stack and applies the rule above whenever one is added.
 
-**Check.** `test_rainflow_example`: the history $-2, 1, -3, 5, -1, 3, -4, 4, -2$ of the standard gives 0.5, 1.5, 0.5, 1 and 0.5 cycles of the ranges 3, 4, 6, 8 and 9, exactly. `test_rainflow_blocks`: a sampled history of 60 sine waves each at 400, 300 and 250 MPa gives Miner's sum of the three blocks to within the damage of four cycles at 400 MPa, for its start, its end and its two changes of amplitude.
+**Check.** `test_rainflow_example`: the history $-2, 1, -3, 5, -1, 3, -4, 4, -2$ of the standard gives 0.5, 1.5, 0.5, 1 and 0.5 cycles of the ranges 3, 4, 6, 8 and 9, exactly. `test_rainflow_blocks`: a sampled history of 60 sine waves each at 400, 300 and 250 MPa gives Miner's sum of the three blocks to within the damage of four cycles at 400 MPa, for its start, its end and its two changes of amplitude. Measured: 0.013324 against 0.013406, a difference of 0.4 cycles at 400 MPa.

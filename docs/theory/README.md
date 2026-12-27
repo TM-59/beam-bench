@@ -13,6 +13,7 @@ Why the models are correct, from the repository alone: every law and formula the
 2. [Euler buckling of columns](02-column-buckling.md) — the buckling load for four pairs of ends, the finite-element load as an upper bound
 3. [Pin-jointed trusses](03-truss.md) — the direct stiffness method against the method of joints and the method of sections, the three-bar truss, mechanisms
 4. [Stress concentration around a hole](04-stress-concentration.md) — Kirsch's stresses with the peak of three times the remote tension, the peak in a round plate of finite radius
+5. [Fatigue life](05-fatigue.md) — S–N curves, Miner's rule for block loading, rainflow counting
 
 ## How the pieces depend on each other
 
@@ -24,6 +25,8 @@ flowchart TD
     S01 --> S04
     S06["S06 determinate truss: forces from equilibrium alone"] --> S07["S07 redundant truss: forces follow the stiffness; mechanisms"]
     S08["S08 Kirsch: hoop stress sigma (1 - 2 cos 2 theta), peak 3 sigma"] --> S09["S09 finite plate: higher peak, falls to 3 sigma as (a/R)^2"]
+    S10["S10 Basquin: S = sigma_f (2N)^b"] --> S11["S11 Miner: failure when the sum of n/N is 1"]
+    S12["S12 rainflow counting of an irregular history"] --> S11
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -39,6 +42,9 @@ flowchart TD
 | S07 | The three-bar truss carries $P / (1 + 2\cos^3\theta)$ in the vertical member and $\cos^2\theta$ times that in the inclined ones; a mechanism has a singular stiffness matrix | [3](03-truss.md) | `figures/truss-three-bar.svg` | `src/truss.c#truss_solve` | `tests/test_truss.c#test_three_bar_truss`, `tests/test_truss.c#test_truss_refusals` |
 | S08 | Around a hole in an infinite plate under the tension $\sigma$ the hoop stress at the edge is $\sigma(1 - 2\cos 2\theta)$, with the peak $3\sigma$ across the tension and $-\sigma$ along it, whatever the radius and the elastic constants | [4](04-stress-concentration.md) | `figures/hole-edge.svg`, `figures/hole-section.svg` | `src/hole.c#kirsch_stress`, `src/hole.c#hole_plate_stress` | `tests/test_hole.c#test_kirsch_peak`, `tests/test_hole.c#test_kirsch_closed_form` |
 | S09 | In a round plate of radius $R$ the peak is higher than $3\sigma$ and tends to it as $(a / R)^2$ | [4](04-stress-concentration.md) | `figures/hole-outer.svg` | `src/hole.c#hole_plate_stress` | `tests/test_hole.c#test_hole_outer_radius`, `tests/test_hole.c#test_hole_convergence`, `tests/test_hole.c#test_hole_refusals` |
+| S10 | Basquin's law $S = \sigma_f'(2N)^b$ gives the cycles to failure $N = \tfrac12 (S / \sigma_f')^{1/b}$ at a constant amplitude | [5](05-fatigue.md) | `figures/fatigue-sn.svg` | `src/fatigue.c#basquin_life`, `src/fatigue.c#cycles_to_failure` | `tests/test_fatigue.c#test_constant_amplitude`, `tests/test_fatigue.c#test_fatigue_limit_and_refusals` |
+| S11 | Under repeated blocks the part fails when $\sum n_i / N_i = 1$, after $\sum n_i / \sum (n_i / N_i)$ cycles to within one program, whatever the order | [5](05-fatigue.md) | `figures/fatigue-damage.svg` | `src/fatigue.c#miner_damage`, `src/fatigue.c#cycles_to_failure` | `tests/test_fatigue.c#test_block_loading`, `tests/test_fatigue.c#test_equivalent_amplitude` |
+| S12 | Rainflow counting splits an irregular history of $r$ peaks and valleys into full and half cycles that add up to $(r - 1) / 2$ | [5](05-fatigue.md) | `figures/fatigue-rainflow.svg` | `src/fatigue.c#rainflow` | `tests/test_fatigue.c#test_rainflow_example`, `tests/test_fatigue.c#test_rainflow_blocks` |
 
 ## Checks and tolerances
 
@@ -63,6 +69,12 @@ The test beam has $L = 2$ m and $EI = 2 \times 10^5$ N m² (a steel section with
 | `test_hole_outer_radius` | $R / a = 3, 5, 10, 20, 40$: the peak against the exact solution of the round plate; it falls as the plate grows; 5 radii compared | 2 %; strictly; exact |
 | `test_hole_convergence` | $R = 10a$, meshes $2 \times 1$ to $64 \times 32$: the error of the peak falls from $8 \times 4$ on; the error with $16 \times 8$; the observed order of the last doubling | strictly; 1 %; at least 1.8 |
 | `test_hole_refusals` | a valid plate is solved; $R = a$, $\nu = 0.5$, $\nu < 0$ and an empty mesh return $-1$ | exact |
+| `test_constant_amplitude` | $\sigma_f' = 1000$ MPa, $b = -0.1$, 400, 300, 250 and 200 MPa: $N$ against $\tfrac12 (1000 / S)^{10}$; the counted cycle of failure against $\lceil N \rceil$; the ratio of the lives at half the amplitude against 1024 | $1 \times 10^{-12}$; 1 cycle; $1 \times 10^{-12}$ |
+| `test_block_loading` | 100 × 400 MPa, 1000 × 300 MPa and 5000 × 250 MPa in all six orders: the counted cycle of failure against the closed form block by block, and against $\sum n_i / \sum (n_i / N_i)$; the damage of a program | 1 cycle; 6100 cycles (one program); $1 \times 10^{-12}$ |
+| `test_equivalent_amplitude` | the damage of 6100 cycles at $S_{eq}$ against that of the program | $1 \times 10^{-12}$ |
+| `test_rainflow_example` | the example of ASTM E1049: the cycles counted at the ranges 3, 4, 6, 8 and 9 | exact |
+| `test_rainflow_blocks` | a sampled history of 60 sine waves each at 400, 300 and 250 MPa: the damage of the counted cycles against Miner's sum of the blocks | the damage of 4 cycles at 400 MPa |
+| `test_fatigue_limit_and_refusals` | infinite life below the fatigue limit; 1000 harmless cycles between two harmful ones; a positive exponent, a zero amplitude and a history of one point refused | exact; one program; exact |
 | `test_worse_keeps_nan` | the helper `worse` that folds the largest error: `worse(NaN, 1)` and `worse(1, NaN)` are NaN, so an error seeded with NaN for a refused call stays NaN; `worse(1, 2)` and `worse(2, 1)` are 2 | exact |
 
 ## Public functions that state no law

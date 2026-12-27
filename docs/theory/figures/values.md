@@ -36,3 +36,12 @@ L = 2 m, EI = 2e5 N m^2, P = 1 kN, q = 500 N/m. e_n is the largest nodal error o
 | hole-outer.svg | outer radius 10 a | peak 3.095047 sigma (exact 3.091521 sigma) |
 | hole-outer.svg | outer radius 20 a | peak 3.028184 sigma (exact 3.022594 sigma) |
 | hole-outer.svg | outer radius 40 a | peak 3.013702 sigma (exact 3.005631 sigma) |
+| fatigue-sn.svg | 600 MPa | N = 82.6909, failure in cycle 83 |
+| fatigue-sn.svg | 500 MPa | N = 512.0000, failure in cycle 512 |
+| fatigue-sn.svg | 400 MPa | N = 4768.3716, failure in cycle 4769 |
+| fatigue-sn.svg | 350 MPa | N = 18125.4819, failure in cycle 18126 |
+| fatigue-sn.svg | 300 MPa | N = 84675.4390, failure in cycle 84676 |
+| fatigue-sn.svg | 250 MPa | N = 524288.0000, failure in cycle 524288 |
+| fatigue-sn.svg | 200 MPa | N = 4882812.5000, failure in cycle 4882813 |
+| fatigue-damage.svg | 100 x 400 MPa, 1000 x 300 MPa, 5000 x 250 MPa | damage 0.042318 per program, 6100 / damage = 144146 cycles; failure in cycle 140884 with the largest first, 146326 with the smallest first |
+| fatigue-rainflow.svg | ASTM E1049 example, in the order of counting | range 3: 0.5, range 4: 0.5, range 4: 1.0, range 8: 0.5, range 9: 0.5, range 8: 0.5, range 6: 0.5 |

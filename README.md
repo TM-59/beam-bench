@@ -69,6 +69,19 @@ At the edge of a round hole in a wide plate under the tension $\sigma$ the hoop 
 | Peak, outer radius $5a$ | $3.3873\sigma$ | $3.3854\sigma$ (round plate, exact) | 2 % |
 | Order of the error of the peak, last doubling | 1.92 | 2 | at least 1.8 |
 
+### Fatigue life
+
+Basquin's law $S = \sigma_f'(2N)^b$ gives the life at one stress amplitude, Miner's rule adds the damage $n_i / N_i$ of blocks of different amplitudes, and rainflow counting (ASTM E1049) finds the cycles of an irregular history ([src/fatigue.c](src/fatigue.c), theory in [docs/theory/05-fatigue.md](docs/theory/05-fatigue.md)). `cycles_to_failure` applies the load cycle by cycle, so the cycle in which the part fails can be compared with the closed form.
+
+![Damage against the applied cycles for two orders of the blocks](docs/theory/figures/fatigue-damage.svg)
+
+| Check ($\sigma_f' = 1000$ MPa, $b = -0.1$) | Measured | Closed form | Tolerance |
+|---|---|---|---|
+| 400 MPa, constant | fails in cycle 4769 | $N = 4768.37$ | 1 cycle |
+| 200 MPa, constant | fails in cycle 4 882 813 | $N = 4\,882\,812.5$ | 1 cycle |
+| Three-level block program, six orders | cycles 140 884 to 146 326 | the same cycles, block by block | 1 cycle |
+| Rainflow example of ASTM E1049 | 0.5, 1.5, 0.5, 1, 0.5 cycles | the standard | exact |
+
 ## Running
 
 ```sh
@@ -83,7 +96,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Mechanics of materials and structures: Fatigue life with S–N curves and Miner's rule, Natural frequencies of a beam, Torsion of circular shafts, Mohr's circle and principal stresses, Thin-walled pressure vessels.
+Mechanics of materials and structures: Natural frequencies of a beam, Torsion of circular shafts, Mohr's circle and principal stresses, Thin-walled pressure vessels.
 
 ## License
 
