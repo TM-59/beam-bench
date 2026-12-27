@@ -5,7 +5,7 @@ PYTHON  ?= python3
 
 # Each model is src/<model>.c with tests/test_<model>.c.
 MODELS  := beam buckling
-SRC     := $(MODELS:%=src/%.c) src/linalg.c
+SRC     := $(MODELS:%=src/%.c) src/hermite.c src/linalg.c
 TESTS   := $(MODELS:%=test_%)
 HEADERS := $(wildcard src/*.h)
 FIGS    := tests/theory_figs.c $(wildcard tests/figs_*.c)
