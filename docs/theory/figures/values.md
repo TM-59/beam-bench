@@ -25,3 +25,6 @@ L = 2 m, EI = 2e5 N m^2, P = 1 kN, q = 500 N/m. e_n is the largest nodal error o
 | buckling-convergence.svg | clamped-free | relative error with 2, 4, 8, 16 elements: 5.121e-04, 3.277e-05, 2.060e-06, 1.290e-07; order 8 to 16: 3.998 |
 | buckling-convergence.svg | clamped-clamped | relative error with 2, 4, 8, 16 elements: 1.321e-02, 7.522e-03, 5.121e-04, 3.277e-05; order 8 to 16: 3.966 |
 | buckling-convergence.svg | clamped-pinned | relative error with 2, 4, 8, 16 elements: 2.566e-02, 2.055e-03, 1.357e-04, 8.599e-06; order 8 to 16: 3.980 |
+| truss-shape.svg | Warren truss, 6 panels, EA = 2e8 N | 12 members in tension, 11 in compression, midspan deflection 8.993271 mm |
+| truss-forces.svg | the same truss | largest bottom chord force 51.000000 kN, largest top chord force -54.000000 kN, M / h at midspan 54.000000 kN; largest difference 1.4e-13 kN |
+| truss-three-bar.svg | 45 degrees | vertical 0.585786438 P, inclined 0.292893219 P |

@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 472" width="720" height="472" font-family="sans-serif" font-size="12">
+<rect width="720" height="472" fill="#ffffff"/>
+<text x="70" y="26" font-size="16" font-weight="bold" fill="#222">Warren truss with 10 kN on each inner bottom joint</text>
+<line x1="70.0" y1="44" x2="70.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="364.0" x2="700" y2="364.0" stroke="#e3e3e3"/>
+<text x="70.0" y="382" text-anchor="middle" fill="#444">-0.5</text>
+<text x="62" y="368.0" text-anchor="end" fill="#444">-2</text>
+<line x1="196.0" y1="44" x2="196.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="300.0" x2="700" y2="300.0" stroke="#e3e3e3"/>
+<text x="196.0" y="382" text-anchor="middle" fill="#444">3.3</text>
+<text x="62" y="304.0" text-anchor="end" fill="#444">-1</text>
+<line x1="322.0" y1="44" x2="322.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="236.0" x2="700" y2="236.0" stroke="#e3e3e3"/>
+<text x="322.0" y="382" text-anchor="middle" fill="#444">7.1</text>
+<text x="62" y="240.0" text-anchor="end" fill="#444">0</text>
+<line x1="448.0" y1="44" x2="448.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="172.0" x2="700" y2="172.0" stroke="#e3e3e3"/>
+<text x="448.0" y="382" text-anchor="middle" fill="#444">10.9</text>
+<text x="62" y="176.0" text-anchor="end" fill="#444">1</text>
+<line x1="574.0" y1="44" x2="574.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="108.0" x2="700" y2="108.0" stroke="#e3e3e3"/>
+<text x="574.0" y="382" text-anchor="middle" fill="#444">14.7</text>
+<text x="62" y="112.0" text-anchor="end" fill="#444">2</text>
+<line x1="700.0" y1="44" x2="700.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="44.0" x2="700" y2="44.0" stroke="#e3e3e3"/>
+<text x="700.0" y="382" text-anchor="middle" fill="#444">18.5</text>
+<text x="62" y="48.0" text-anchor="end" fill="#444">3</text>
+<rect x="70" y="44" width="630" height="320" fill="none" stroke="#888"/>
+<text x="385" y="408" text-anchor="middle" fill="#222">x (m)</text>
+<text transform="translate(16 204) rotate(-90)" text-anchor="middle" fill="#222">y (m)</text>
+<defs><clipPath id="plot"><rect x="70" y="44" width="630" height="320"/></clipPath></defs>
+<g clip-path="url(#plot)">
+<polyline fill="none" stroke="#aaaaaa" stroke-width="2" points="86.6,236.0 186.8,265.7 "/>
+<polyline fill="none" stroke="#aaaaaa" stroke-width="2" points="86.6,236.0 146.8,91.3 "/>
+<polyline fill="none" stroke="#aaaaaa" stroke-width="2" points="146.8,91.3 186.8,265.7 "/>
+<polyline fill="none" stroke="#aaaaaa" stroke-width="2" points="146.8,91.3 244.7,117.1 "/>
+<polyline fill="none" stroke="#aaaaaa" stroke-width="2" points="186.8,265.7 288.2,286.2 "/>
+<polyline fill="none" stroke="#aaaaaa" stroke-width="2" points="186.8,265.7 244.7,117.1 "/>
+<polyline fill="none" stroke="#aaaaaa" stroke-width="2" points="244.7,117.1 288.2,286.2 "/>
+<polyline fill="none" stroke="#aaaaaa" stroke-width="2" points="244.7,117.1 341.8,131.4 "/>
+<polyline fill="none" stroke="#aaaaaa" stroke-width="2" points="288.2,286.2 390.2,293.6 "/>
+<polyline fill="none" stroke="#aaaaaa" stroke-width="2" points="288.2,286.2 341.8,131.4 "/>
+<polyline fill="none" stroke="#aaaaaa" stroke-width="2" points="341.8,131.4 390.2,293.6 "/>
+<polyline fill="none" stroke="#aaaaaa" stroke-width="2" points="341.8,131.4 438.6,131.4 "/>
+<polyline fill="none" stroke="#aaaaaa" stroke-width="2" points="390.2,293.6 492.2,286.2 "/>
+<polyline fill="none" stroke="#aaaaaa" stroke-width="2" points="390.2,293.6 438.6,131.4 "/>
+<polyline fill="none" stroke="#aaaaaa" stroke-width="2" points="438.6,131.4 492.2,286.2 "/>
+<polyline fill="none" stroke="#aaaaaa" stroke-width="2" points="438.6,131.4 535.7,117.1 "/>
+<polyline fill="none" stroke="#aaaaaa" stroke-width="2" points="492.2,286.2 593.6,265.7 "/>
+<polyline fill="none" stroke="#aaaaaa" stroke-width="2" points="492.2,286.2 535.7,117.1 "/>
+<polyline fill="none" stroke="#aaaaaa" stroke-width="2" points="535.7,117.1 593.6,265.7 "/>
+<polyline fill="none" stroke="#aaaaaa" stroke-width="2" points="535.7,117.1 633.7,91.3 "/>
+<polyline fill="none" stroke="#aaaaaa" stroke-width="2" points="593.6,265.7 693.9,236.0 "/>
+<polyline fill="none" stroke="#aaaaaa" stroke-width="2" points="593.6,265.7 633.7,91.3 "/>
+<polyline fill="none" stroke="#aaaaaa" stroke-width="2" points="633.7,91.3 693.9,236.0 "/>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="86.6,236.0 186.1,236.0 "/>
+<circle cx="86.6" cy="236.0" r="3.5" fill="#1f77b4"/>
+<circle cx="186.1" cy="236.0" r="3.5" fill="#1f77b4"/>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="86.6,236.0 136.3,76.0 "/>
+<circle cx="86.6" cy="236.0" r="3.5" fill="#d62728"/>
+<circle cx="136.3" cy="76.0" r="3.5" fill="#d62728"/>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="136.3,76.0 186.1,236.0 "/>
+<circle cx="136.3" cy="76.0" r="3.5" fill="#1f77b4"/>
+<circle cx="186.1" cy="236.0" r="3.5" fill="#1f77b4"/>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="136.3,76.0 235.8,76.0 "/>
+<circle cx="136.3" cy="76.0" r="3.5" fill="#d62728"/>
+<circle cx="235.8" cy="76.0" r="3.5" fill="#d62728"/>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="186.1,236.0 285.5,236.0 "/>
+<circle cx="186.1" cy="236.0" r="3.5" fill="#1f77b4"/>
+<circle cx="285.5" cy="236.0" r="3.5" fill="#1f77b4"/>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="186.1,236.0 235.8,76.0 "/>
+<circle cx="186.1" cy="236.0" r="3.5" fill="#d62728"/>
+<circle cx="235.8" cy="76.0" r="3.5" fill="#d62728"/>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="235.8,76.0 285.5,236.0 "/>
+<circle cx="235.8" cy="76.0" r="3.5" fill="#1f77b4"/>
+<circle cx="285.5" cy="236.0" r="3.5" fill="#1f77b4"/>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="235.8,76.0 335.3,76.0 "/>
+<circle cx="235.8" cy="76.0" r="3.5" fill="#d62728"/>
+<circle cx="335.3" cy="76.0" r="3.5" fill="#d62728"/>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="285.5,236.0 385.0,236.0 "/>
+<circle cx="285.5" cy="236.0" r="3.5" fill="#1f77b4"/>
+<circle cx="385.0" cy="236.0" r="3.5" fill="#1f77b4"/>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="285.5,236.0 335.3,76.0 "/>
+<circle cx="285.5" cy="236.0" r="3.5" fill="#d62728"/>
+<circle cx="335.3" cy="76.0" r="3.5" fill="#d62728"/>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="335.3,76.0 385.0,236.0 "/>
+<circle cx="335.3" cy="76.0" r="3.5" fill="#1f77b4"/>
+<circle cx="385.0" cy="236.0" r="3.5" fill="#1f77b4"/>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="335.3,76.0 434.7,76.0 "/>
+<circle cx="335.3" cy="76.0" r="3.5" fill="#d62728"/>
+<circle cx="434.7" cy="76.0" r="3.5" fill="#d62728"/>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="385.0,236.0 484.5,236.0 "/>
+<circle cx="385.0" cy="236.0" r="3.5" fill="#1f77b4"/>
+<circle cx="484.5" cy="236.0" r="3.5" fill="#1f77b4"/>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="385.0,236.0 434.7,76.0 "/>
+<circle cx="385.0" cy="236.0" r="3.5" fill="#1f77b4"/>
+<circle cx="434.7" cy="76.0" r="3.5" fill="#1f77b4"/>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="434.7,76.0 484.5,236.0 "/>
+<circle cx="434.7" cy="76.0" r="3.5" fill="#d62728"/>
+<circle cx="484.5" cy="236.0" r="3.5" fill="#d62728"/>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="434.7,76.0 534.2,76.0 "/>
+<circle cx="434.7" cy="76.0" r="3.5" fill="#d62728"/>
+<circle cx="534.2" cy="76.0" r="3.5" fill="#d62728"/>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="484.5,236.0 583.9,236.0 "/>
+<circle cx="484.5" cy="236.0" r="3.5" fill="#1f77b4"/>
+<circle cx="583.9" cy="236.0" r="3.5" fill="#1f77b4"/>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="484.5,236.0 534.2,76.0 "/>
+<circle cx="484.5" cy="236.0" r="3.5" fill="#1f77b4"/>
+<circle cx="534.2" cy="76.0" r="3.5" fill="#1f77b4"/>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="534.2,76.0 583.9,236.0 "/>
+<circle cx="534.2" cy="76.0" r="3.5" fill="#d62728"/>
+<circle cx="583.9" cy="236.0" r="3.5" fill="#d62728"/>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="534.2,76.0 633.7,76.0 "/>
+<circle cx="534.2" cy="76.0" r="3.5" fill="#d62728"/>
+<circle cx="633.7" cy="76.0" r="3.5" fill="#d62728"/>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="583.9,236.0 683.4,236.0 "/>
+<circle cx="583.9" cy="236.0" r="3.5" fill="#1f77b4"/>
+<circle cx="683.4" cy="236.0" r="3.5" fill="#1f77b4"/>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="583.9,236.0 633.7,76.0 "/>
+<circle cx="583.9" cy="236.0" r="3.5" fill="#1f77b4"/>
+<circle cx="633.7" cy="76.0" r="3.5" fill="#1f77b4"/>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="633.7,76.0 683.4,236.0 "/>
+<circle cx="633.7" cy="76.0" r="3.5" fill="#d62728"/>
+<circle cx="683.4" cy="236.0" r="3.5" fill="#d62728"/>
+</g>
+<rect x="70" y="420" width="630" height="44" fill="#ffffff" fill-opacity="0.9" stroke="#ccc"/>
+<line x1="76" y1="433" x2="92" y2="433" stroke="#aaaaaa" stroke-width="2"/><text x="98" y="437" fill="#222">deflected shape, 100 times</text>
+<circle cx="399" cy="433" r="4" fill="#1f77b4"/><line x1="391" y1="433" x2="407" y2="433" stroke="#1f77b4" stroke-width="2"/><text x="413" y="437" fill="#222">tension</text>
+<circle cx="84" cy="451" r="4" fill="#d62728"/><line x1="76" y1="451" x2="92" y2="451" stroke="#d62728" stroke-width="2"/><text x="98" y="455" fill="#222">compression</text>
+</svg>

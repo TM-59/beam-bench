@@ -11,6 +11,7 @@ Why the models are correct, from the repository alone: every law and formula the
 
 1. [Euler–Bernoulli beam deflection](01-beam-deflection.md) — the cantilever, beams supported at both ends, the discrete problem and its order of accuracy
 2. [Euler buckling of columns](02-column-buckling.md) — the buckling load for four pairs of ends, the finite-element load as an upper bound
+3. [Pin-jointed trusses](03-truss.md) — the direct stiffness method against the method of joints and the method of sections, the three-bar truss, mechanisms
 
 ## How the pieces depend on each other
 
@@ -20,6 +21,7 @@ flowchart TD
     S02["S02 pinned and clamped at both ends: 5qL^4/(384EI), PL^3/(48EI), qL^4/(384EI)"] --> S03
     S04["S04 buckling load pi^2 EI / (KL)^2"] --> S05["S05 finite-element load: upper bound, error falls as h^4"]
     S01 --> S04
+    S06["S06 determinate truss: forces from equilibrium alone"] --> S07["S07 redundant truss: forces follow the stiffness; mechanisms"]
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -31,6 +33,8 @@ flowchart TD
 | S03 | The finite-difference system has a unique solution exactly when the supports exclude a rigid-body motion, and then its largest error falls as $h^2$ | [1](01-beam-deflection.md) | `figures/convergence.svg` | `src/beam.c#beam_deflection` | `tests/test_beam.c#test_second_order_convergence`, `tests/test_beam.c#test_rejects_mechanisms` |
 | S04 | A column under the end load $P$ satisfies $EI\,w'''' + P\,w'' = 0$ and buckles at $P_{cr} = \pi^2 EI / (KL)^2$ with $K = 1, 2, 0.5, 0.699156$ for pinned–pinned, clamped–free, clamped–clamped and clamped–pinned ends | [2](02-column-buckling.md) | `figures/buckling-shapes.svg`, `figures/buckling-loads.svg` | `src/buckling.c#column_buckling` | `tests/test_buckling.c#test_euler_loads`, `tests/test_buckling.c#test_buckling_shapes`, `tests/test_buckling.c#test_buckling_refusals` |
 | S05 | The buckling load is the minimum of $\int EI\,w''^2 / \int w'^2$, so the finite-element load is an upper bound, and its relative error falls as $h^4$ | [2](02-column-buckling.md) | `figures/buckling-convergence.svg` | `src/buckling.c#column_buckling` | `tests/test_buckling.c#test_buckling_convergence` |
+| S06 | In a rigid truss with $m + r = 2j$ the direct stiffness method gives the member forces of the method of joints, whatever the rigidities; in a Warren truss the chords carry $\pm M / h$ and the diagonals $\pm V / \sin\theta$ | [3](03-truss.md) | `figures/truss-shape.svg`, `figures/truss-forces.svg` | `src/truss.c#truss_solve` | `tests/test_truss.c#test_method_of_joints`, `tests/test_truss.c#test_method_of_sections` |
+| S07 | The three-bar truss carries $P / (1 + 2\cos^3\theta)$ in the vertical member and $\cos^2\theta$ times that in the inclined ones; a mechanism has a singular stiffness matrix | [3](03-truss.md) | `figures/truss-three-bar.svg` | `src/truss.c#truss_solve` | `tests/test_truss.c#test_three_bar_truss`, `tests/test_truss.c#test_truss_refusals` |
 
 ## Checks and tolerances
 
@@ -46,6 +50,10 @@ The test beam has $L = 2$ m and $EI = 2 \times 10^5$ N m² (a steel section with
 | `test_buckling_shapes` | 20 elements, four pairs of ends: the lowest shape on all 21 nodes against the closed form, both scaled to a largest value of 1 | $1 \times 10^{-3}$ |
 | `test_buckling_convergence` | four pairs of ends with 4, 8 and 16 elements: the relative error is positive and falls with every doubling; the observed order between 8 and 16 | strictly; $[3.8, 4.2]$ |
 | `test_buckling_refusals` | a clamped–free column is solved; pinned–free, free–pinned and free–free columns, $L = 0$, $EI < 0$, one element and more modes than degrees of freedom return $-1$ | exact |
+| `test_method_of_joints` | 200 cantilever trusses with random joints, rigidities ($10^6$ to $10^8$ N) and loads: every member force against the method of joints, over the largest force; the balance of every joint over 1 kN; 200 trusses compared | $1 \times 10^{-10}$; $1 \times 10^{-10}$; exact |
+| `test_method_of_sections` | Warren trusses of 2 to 10 panels: member forces against $\pm M / h$ and $\pm V / \sin\theta$, the reactions, the work of the loads against $\sum F^2 \ell / EA$; 9 trusses compared | $1 \times 10^{-10}$ each; exact |
+| `test_three_bar_truss` | $\theta = 15°, \dots, 75°$: the member forces and the deflection against the closed form; 5 angles compared | $1 \times 10^{-10}$; exact |
+| `test_truss_refusals` | a square with a diagonal is solved; the square without one, $EA = 0$, a member from a joint to itself, a missing joint and coincident joints return $-1$ | exact |
 | `test_worse_keeps_nan` | the helper `worse` that folds the largest error: `worse(NaN, 1)` and `worse(1, NaN)` are NaN, so an error seeded with NaN for a refused call stays NaN; `worse(1, 2)` and `worse(2, 1)` are 2 | exact |
 
 ## Public functions that state no law

@@ -44,6 +44,18 @@ Measured with 20 elements, $L = 2$ m, $EI = 2 \times 10^5$ N m² (tolerance 0.5 
 
 The computed load is an upper bound and its error falls as $h^4$: the observed order between 8 and 16 elements is 3.97 to 4.00.
 
+### Pin-jointed trusses
+
+`truss_solve` finds the joint displacements, member forces and support reactions of any plane truss by the direct stiffness method and refuses mechanisms ([src/truss.c](src/truss.c), theory in [docs/theory/03-truss.md](docs/theory/03-truss.md)). In a statically determinate truss the forces must be those of the method of joints, whatever the rigidities; in a redundant one they follow the stiffness of the members.
+
+![A Warren truss, its deflected shape and the sign of the member forces](docs/theory/figures/truss-shape.svg)
+
+| Check | Measured | Tolerance |
+|---|---|---|
+| 200 random determinate trusses against the method of joints | largest difference $5.3 \times 10^{-13}$ of the largest force | $1 \times 10^{-10}$ |
+| Warren trusses of 2 to 10 panels against the method of sections | $2.2 \times 10^{-14}$ | $1 \times 10^{-10}$ |
+| Three-bar truss (one redundant member), five angles | $2.5 \times 10^{-16}$ | $1 \times 10^{-10}$ |
+
 ## Running
 
 ```sh
@@ -58,7 +70,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Mechanics of materials and structures: Truss analysis by the finite element method, Stress concentration around a hole, Fatigue life with S–N curves and Miner's rule, Natural frequencies of a beam, Torsion of circular shafts, Mohr's circle and principal stresses, Thin-walled pressure vessels.
+Mechanics of materials and structures: Stress concentration around a hole, Fatigue life with S–N curves and Miner's rule, Natural frequencies of a beam, Torsion of circular shafts, Mohr's circle and principal stresses, Thin-walled pressure vessels.
 
 ## License
 
